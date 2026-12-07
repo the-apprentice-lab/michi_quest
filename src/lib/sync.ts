@@ -4,8 +4,8 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { adoptRemote, getState, subscribe, type State } from "./store";
 
 const URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const ANON = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-export const syncConfigured = Boolean(URL && ANON);
+const KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+export const syncConfigured = Boolean(URL && KEY);
 
 export type SyncStatus = "off" | "signed-out" | "syncing" | "ok" | "error";
 export type SyncInfo = { status: SyncStatus; email: string | null; last: number; error: string };
@@ -26,7 +26,7 @@ export const useSyncInfo = (): SyncInfo =>
 let client: SupabaseClient | null = null;
 export const supabase = (): SupabaseClient | null => {
   if (!syncConfigured) return null;
-  return (client ??= createClient(URL!, ANON!));
+  return (client ??= createClient(URL!, KEY!));
 };
 
 let userId: string | null = null;

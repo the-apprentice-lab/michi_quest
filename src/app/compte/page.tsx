@@ -13,7 +13,7 @@ export default function Compte() {
         <h1>Sauvegarde en ligne</h1>
         <div className="card">
           <p>La sauvegarde n'est pas encore configurée. Tes données restent dans ce navigateur uniquement.</p>
-          <p>Il faut créer un projet Supabase gratuit puis renseigner <code>NEXT_PUBLIC_SUPABASE_URL</code> et <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> sur Vercel. Le pas à pas est dans le README, section « Sauvegarde en ligne ».</p>
+          <p>Il faut créer un projet Supabase gratuit puis renseigner <code>NEXT_PUBLIC_SUPABASE_URL</code> et <code>NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code> sur Vercel. Le pas à pas est dans le README, section « Sauvegarde en ligne ».</p>
         </div>
       </main>
     );

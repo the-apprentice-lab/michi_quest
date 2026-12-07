@@ -40,10 +40,10 @@ Ouvre le dossier dans Claude Code (ou VS Code avec l'extension). `CLAUDE.md` et 
 Sans cette étape, tes données restent dans le navigateur. Avec elle, elles suivent sur tous tes appareils.
 1. Sur supabase.com, crée un projet (offre gratuite).
 2. Dans le projet : SQL Editor, colle le contenu de `supabase/schema.sql`, Run.
-3. Settings, API : copie `Project URL` et la clé `anon public`.
-4. Sur Vercel : Settings, Environment Variables, ajoute `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY` avec ces deux valeurs, puis redéploie. En local : copie `.env.example` vers `.env.local`.
+3. Settings, API Keys : copie l'URL du projet et la clé `Publishable` (`sb_publishable_...`).
+4. Sur Vercel : Settings, Environment Variables, ajoute `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` avec ces deux valeurs, puis redéploie. En local : mets les deux mêmes lignes dans `.env.local`, puis relance `npm run dev`.
 5. Supabase, Authentication, URL Configuration : mets l'adresse de ton site Vercel dans `Site URL` et ajoute `https://ton-site.vercel.app/**` dans les `Redirect URLs`.
 6. Sur le site, page Compte : entre ton e-mail, clique sur le lien reçu. La pastille en haut passe à « sauvegardé ».
 
-La clé `anon` est publique par conception. La protection vient des règles RLS du schéma : chaque ligne n'est lisible que par son propriétaire. Ne mets jamais la clé `service_role` dans le site.
+La clé publishable est publique par conception. La protection vient des règles RLS du schéma : chaque ligne n'est lisible que par son propriétaire. Ne mets jamais une clé secrète (`sb_secret_...` ou `service_role`) dans le site.
 Limite connue : la version la plus récente écrase l'autre. Recharge la page avant de reprendre sur un second appareil.
