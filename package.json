@@ -1,0 +1,32 @@
+{
+  "name": "michi-quest",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Michi Quest (道) : plateforme de parcours IA, suivi, quiz, kanban et notes",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "tsc --noEmit && tsx scripts/check-data.ts",
+    "roadmap:md": "tsx scripts/gen-roadmap-md.ts",
+    "check:data": "tsx scripts/check-data.ts"
+  },
+  "dependencies": {
+    "@fontsource/nunito": "^5.3.1",
+    "@fontsource/zen-maru-gothic": "^5.3.2",
+    "@supabase/supabase-js": "^2.120.0",
+    "next": "^15.5.29",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
