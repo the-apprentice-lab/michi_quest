@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1f66"/><stop offset="1" stop-color="#0e0a22"/></linearGradient>
+<linearGradient id="road" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff6fb7"/><stop offset=".55" stop-color="#a07bff"/><stop offset="1" stop-color="#55d0ff"/></linearGradient><clipPath id="c"><rect width="512" height="512" rx="112"/></clipPath></defs><g clip-path="url(#c)"><rect width="512" height="512" fill="url(#bg)"/><g transform="translate(256 256) scale(1.0) translate(-256 -256)"><circle cx="256" cy="144" r="84" fill="#e9ff3d" opacity=".16"/>
+<circle cx="256" cy="144" r="58" fill="#e9ff3d"/>
+<path d="M92 512C112 408 322 396 316 336C310 292 188 290 200 250C208 222 238 214 247 206L265 206C262 222 270 232 300 240C378 260 420 296 418 350C414 428 330 440 346 512Z" fill="url(#road)"/>
+<circle cx="238" cy="440" r="19" fill="#fff"/><circle cx="360" cy="338" r="14" fill="#fff"/><circle cx="249" cy="260" r="9" fill="#fff"/></g></g></svg>
