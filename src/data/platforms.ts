@@ -1,8 +1,17 @@
-export type Platform = { id: string; name: string; url: string; why: string; when: string; kind: "fun" | "learn" | "ref" | "veille" };
+export type Platform = { id: string; name: string; url: string; why: string; when: string; kind: "python" | "video" | "fun" | "learn" | "ref" | "veille" };
 
-export const KIND_LABEL: Record<Platform["kind"], string> = { fun: "Pour décompresser : CSS, JavaScript, TypeScript", learn: "Cours", ref: "Références", veille: "Veille" };
+export const KIND_LABEL: Record<Platform["kind"], string> = { python: "Apprendre Python", video: "Vidéos recommandées", fun: "Pour décompresser : CSS, JavaScript, TypeScript", learn: "Cours", ref: "Références", veille: "Veille" };
 
 export const PLATFORMS: Platform[] = [
+  { id: "fcc", name: "freeCodeCamp : Python", url: "https://www.freecodecamp.org/learn/python-v9", why: "Cours interactif gratuit avec exercices dans le navigateur et certificat.", when: "En complément de CS50P, 30 minutes.", kind: "python" },
+  { id: "exo-py", name: "Exercism : Python", url: "https://exercism.org/tracks/python", why: "Exercices courts et gratuits, avec relecture possible.", when: "Après chaque notion.", kind: "python" },
+  { id: "py-doc", name: "Tutoriel Python officiel", url: "https://docs.python.org/fr/3/tutorial/", why: "La référence, en français.", when: "Pour vérifier une notion.", kind: "python" },
+  { id: "franceioi", name: "France-IOI", url: "https://www.france-ioi.org/", why: "Parcours progressif d'exercices en français.", when: "Si tu veux pratiquer en français.", kind: "python" },
+  { id: "v-docstring", name: "Apprendre Python de A à Z (Docstring)", url: "https://www.youtube.com/watch?v=LamjAFnybo0", why: "Vidéo en français pour débuter.", when: "Semaines 1 à 4.", kind: "video" },
+  { id: "v-fcc", name: "Learn Python, full course (freeCodeCamp)", url: "https://www.youtube.com/watch?v=rfscVS0vtbw", why: "Les bases en une vidéo, en anglais.", when: "À voir par chapitres.", kind: "video" },
+  { id: "v-cs50p", name: "CS50P, cours complet (Harvard)", url: "https://www.youtube.com/watch?v=nLRL_NcnK-4", why: "Le cours du parcours en vidéo, en anglais.", when: "Avec les exercices CS50P.", kind: "video" },
+  { id: "v-llm", name: "Intro aux LLM (Andrej Karpathy)", url: "https://www.youtube.com/watch?v=zjkBMFhNj_g", why: "Une heure pour comprendre ce qu'est un LLM, en anglais.", when: "Semaine 1 ou 9.", kind: "video" },
+  { id: "v-transformers", name: "Les transformers (3Blue1Brown)", url: "https://www.youtube.com/watch?v=wjZofJX0v4M", why: "L'idée des transformers en images, en anglais.", when: "Semaine 11.", kind: "video" },
   { id: "froggy", name: "Flexbox Froggy", url: "https://flexboxfroggy.com/#fr", why: "Apprendre Flexbox en déplaçant des grenouilles. En français.", when: "15 minutes quand tu veux souffler.", kind: "fun" },
   { id: "gridgarden", name: "Grid Garden", url: "https://cssgridgarden.com/#fr", why: "Le même principe pour CSS Grid, avec un potager.", when: "Après Flexbox Froggy.", kind: "fun" },
   { id: "cssdiner", name: "CSS Diner", url: "https://flukeout.github.io/", why: "Maîtriser les sélecteurs CSS par petits niveaux.", when: "Soir de fatigue.", kind: "fun" },

@@ -1,9 +1,9 @@
 "use client";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import Mounted from "@/components/Mounted";
 import { LineChart, Bars, ChartLegend } from "@/components/Charts";
 import { tagLabel } from "@/components/Timer";
-import { useApp, getState, replaceAll, addDeadline, deleteDeadline, addManualSession, removeSession, setSakura, State } from "@/lib/store";
+import { useApp, addDeadline, deleteDeadline, addManualSession, removeSession } from "@/lib/store";
 import { curve, overall, sessionMinutes, streak } from "@/lib/progress";
 import { GLOSSARY, CAT_LABEL, Cat } from "@/data/glossary";
 import { RESOURCES } from "@/data/resources";
@@ -14,8 +14,6 @@ function View() {
   const [dl, setDl] = useState({ label: "", date: "" });
   const [dErr, setDErr] = useState("");
   const [ms, setMs] = useState({ tag: "libre", minutes: 30, date: today() });
-  const file = useRef<HTMLInputElement>(null);
-  const [imp, setImp] = useState("");
   const data = useMemo(() => curve(app), [app]);
   const ov = overall(app);
 
@@ -40,18 +38,6 @@ function View() {
   });
   const quizTrend = app.quizResults.slice(-12).map((r) => ({ label: short(r.date) + " " + r.kind, value: Math.round((r.score / r.total) * 100) }));
   const doneRes = RESOURCES.filter((r) => app.res[r.id] === "done").length;
-
-  const exportJson = () => {
-    const blob = new Blob([JSON.stringify(getState(), null, 2)], { type: "application/json" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `michi-quest-${today()}.json`; a.click(); URL.revokeObjectURL(a.href);
-  };
-  const importJson = async (f: File) => {
-    try {
-      const parsed = JSON.parse(await f.text()) as State;
-      if (parsed.v !== 1 || typeof parsed.tasks !== "object") throw new Error();
-      if (confirm("Remplacer toutes tes données actuelles par ce fichier ?")) { replaceAll(parsed); setImp("Import terminé."); }
-    } catch { setImp("Fichier illisible : ce n'est pas un export Michi Quest."); }
-  };
 
   return (
     <>
@@ -89,13 +75,6 @@ function View() {
             <button className="btn" onClick={() => ms.minutes >= 5 && addManualSession(ms.tag, tagLabel(ms.tag), ms.minutes, ms.date)}>Ajouter</button>
           </div>
           {app.sessions.slice(-4).reverse().map((s) => <div key={s.id} className="row sp"><small className="muted">{short(fmt(new Date(s.end)))} · {s.label} · {Math.round((s.end - s.start) / 60000)} min</small><button className="btn small ghost" onClick={() => removeSession(s.id)} aria-label="Supprimer la session">×</button></div>)}
-        </section>
-        <section className="card stack">
-          <h3>Réglages et sauvegarde</h3>
-          <label className="row"><input type="checkbox" checked={app.sakura} onChange={(e) => setSakura(e.target.checked)} style={{ width: 18 }} /> Pétales de sakura qui tombent</label>
-          <p className="muted">Les données vivent dans ce navigateur. Exporte un fichier de temps en temps : c'est ta sauvegarde, et le moyen de passer d'un appareil à l'autre.</p>
-          <div className="row"><button className="btn" onClick={exportJson}>Exporter en JSON</button><button className="btn ghost" onClick={() => file.current?.click()}>Importer</button><input ref={file} type="file" accept="application/json" hidden onChange={(e) => e.target.files?.[0] && importJson(e.target.files[0])} /></div>
-          {imp && <small role="status" className="muted">{imp}</small>}
         </section>
       </div>
     </>

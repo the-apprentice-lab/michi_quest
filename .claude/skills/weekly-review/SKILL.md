@@ -1,6 +1,6 @@
 ---
 name: weekly-review
-description: Faire le bilan de la semaine du parcours Michi Quest : temps passé par sujet, scores de quiz, mots acquis, blocages, et décider quoi renforcer. À utiliser le vendredi ou le week-end, avec l'export JSON de Stats.
+description: Faire le bilan de la semaine du parcours Michi Quest : temps passé par sujet, scores de quiz, mots acquis, blocages, et décider quoi renforcer. À utiliser le vendredi ou le week-end, avec l'export JSON de la page Compte.
 ---
 
 # Bilan hebdomadaire

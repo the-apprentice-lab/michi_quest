@@ -1,28 +1,28 @@
 "use client";
 import { useState } from "react";
+import Mounted from "@/components/Mounted";
+import Settings from "@/components/Settings";
 import { forceRestore, forceSend, signIn, signOut, syncConfigured, useSyncInfo } from "@/lib/sync";
 
-export default function Compte() {
+function Sync() {
   const info = useSyncInfo();
   const [email, setEmail] = useState("");
   const [msg, setMsg] = useState("");
 
   if (!syncConfigured)
     return (
-      <main>
-        <h1>Mon compte</h1>
-        <p className="muted">Cette page sert à te connecter pour retrouver ta progression sur tous tes appareils.</p>
+      <section>
+        <h2>Sauvegarde en ligne</h2>
         <div className="card">
           <p>La sauvegarde n'est pas encore configurée. Tes données restent dans ce navigateur uniquement.</p>
           <p>Il faut créer un projet Supabase gratuit puis renseigner <code>NEXT_PUBLIC_SUPABASE_URL</code> et <code>NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code> sur Vercel. Le pas à pas est dans le README, section « Sauvegarde en ligne ».</p>
         </div>
-      </main>
+      </section>
     );
 
   return (
-    <main>
-      <h1>Mon compte</h1>
-      <p className="muted">Connecte-toi pour retrouver ta progression sur tous tes appareils.</p>
+    <section>
+      <h2>Sauvegarde en ligne</h2>
       <div className="card">
         {info.email ? (
           <>
@@ -56,6 +56,16 @@ export default function Compte() {
           </form>
         )}
       </div>
+    </section>
+  );
+}
+
+export default function Compte() {
+  return (
+    <main>
+      <div className="page-head"><h1>Mon compte</h1><p>Ton rythme, tes récompenses et tes données.</p></div>
+      <Sync />
+      <Mounted><Settings /></Mounted>
     </main>
   );
 }

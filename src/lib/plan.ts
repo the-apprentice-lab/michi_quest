@@ -16,6 +16,13 @@ export const weekOf = (date: string): number | null => {
 };
 export const phaseOfWeek = (n: number) => PHASES.find((p) => n >= p.from && n <= p.to)!;
 
+export type Pause = { from: number; day: number | "alt" };
+export const DAY_NAMES = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+export const pauseDay = (n: number, pauses: Pause[] = []): number => {
+  const day = [...pauses].reverse().find((p) => p.from <= n)?.day ?? "alt";
+  return day === "alt" ? (n % 2 ? 3 : 5) : day;
+};
+
 export function restLabel(date: string, extra: string[] = []): string | null {
   if (weekday(date) === 0) return "Dimanche : repos";
   for (const r of CONFIG.restRanges) if (date >= r.from && date <= r.to) return r.label;
@@ -23,8 +30,7 @@ export function restLabel(date: string, extra: string[] = []): string | null {
   return null;
 }
 
-function weekTasks(w: Week, date: string): Task[] {
-  const wd = weekday(date);
+function weekTasks(w: Week, date: string, wd: number): Task[] {
   const L = Math.max(w.main.length, 1);
   const pick = (i: number) => w.main[i % L];
   const terms = termsOfWeek(w.n);
@@ -70,7 +76,7 @@ function weekTasks(w: Week, date: string): Task[] {
   }
 }
 
-export function planFor(date: string, extraRest: string[] = []): DayPlan {
+export function planFor(date: string, extraRest: string[] = [], pauses: Pause[] = []): DayPlan {
   const n = weekOf(date);
   if (diffDays(CONFIG.start, date) < 0) return { date, week: null, rest: false, before: true, tasks: [] };
   if (n === null) return { date, week: null, rest: false, after: true, tasks: [] };
@@ -78,7 +84,10 @@ export function planFor(date: string, extraRest: string[] = []): DayPlan {
   const w = WEEK_BY_N[n];
   if (rl) return { date, week: n, phase: w.phase, rest: true, restLabel: rl, tasks: [] };
   if (w.rest) return { date, week: n, phase: w.phase, rest: true, restLabel: w.title, tasks: [] };
-  return { date, week: n, phase: w.phase, rest: false, tasks: weekTasks(w, date) };
+  const wd = weekday(date);
+  const pause = pauseDay(n, pauses);
+  if (wd === pause) return { date, week: n, phase: w.phase, rest: true, restLabel: `Pause du ${DAY_NAMES[wd]}`, tasks: [] };
+  return { date, week: n, phase: w.phase, rest: false, tasks: weekTasks(w, date, wd === 6 ? pause : wd) };
 }
 
 export const allDates = (): string[] => {

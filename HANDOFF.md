@@ -18,6 +18,9 @@ L'ancien dépôt `michi_quest_de` et le dossier `../michi_quest-git-sha256-sauve
 - Sites classés avec jeux CSS, JS, TypeScript. Certifs partenaires retirées. Notes supprimée. XP et badges.
 - Python en semaines 1, 3, 4, 6, 7, 8. Moins de liens roadmap.sh en cours principal.
 
+- Pauses : alternance mercredi/vendredi par défaut plus dimanche, modifiable dans Compte à partir de la semaine suivante ; le programme passe au samedi.
+- Compte : récompenses, rythme, pétales, export et import (retirés de Stats). Sites : sections Python et vidéos (liens testés).
+
 ## Non vérifié
 - Connexion Supabase réelle et synchro entre deux appareils.
 - Clics sur « Commencer », dossier projet et édition de cartes.

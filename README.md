@@ -22,7 +22,7 @@ npm run lint    # types + cohérence des données
 `HANDOFF.md` résume l’état du projet. `npm run check:links` teste les liens.
 
 ## Données et sauvegarde
-Tout ce que tu coches, chronomètres ou écris est gardé dans le navigateur. Exporte un JSON depuis la page Stats de temps en temps. La synchronisation Supabase est la première grosse carte du kanban (schéma prêt dans `supabase/schema.sql`).
+Tout ce que tu coches, chronomètres ou écris est gardé dans le navigateur. Exporte un JSON depuis la page Compte de temps en temps. La synchronisation Supabase est la première grosse carte du kanban (schéma prêt dans `supabase/schema.sql`).
 
 ## Où modifier quoi
 | Je veux changer | Fichier |

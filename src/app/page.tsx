@@ -52,7 +52,7 @@ function Home() {
   const [picked, setPicked] = useState<string | null>(null);
   const day = picked ?? t;
   const setDay = (d: string) => setPicked(d === t ? null : d);
-  const plan = planFor(t, app.rest);
+  const plan = planFor(t, app.rest, app.pauses);
   const wn = weekOf(t);
   const wk = wn ? WEEK_BY_N[wn] : null;
   const phase = wn ? phaseOfWeek(wn) : null;

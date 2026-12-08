@@ -4,7 +4,7 @@ import { addDays, today } from "./dates";
 import { WEEKS } from "@/data/weeks";
 
 export function dayStats(date: string, s: State) {
-  const p = planFor(date, s.rest);
+  const p = planFor(date, s.rest, s.pauses);
   const main = mainTasks(p);
   const total = main.reduce((a, t) => a + t.minutes, 0);
   const done = main.filter((t) => s.tasks[t.id]).reduce((a, t) => a + t.minutes, 0);

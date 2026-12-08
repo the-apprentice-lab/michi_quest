@@ -1,5 +1,6 @@
 "use client";
 import { useSyncExternalStore } from "react";
+import type { Pause } from "./plan";
 import { BACKLOG } from "@/data/backlog";
 
 export type Mastery = 0 | 1 | 2;
@@ -32,6 +33,7 @@ export type State = {
   lastSurprise: number;
   sakura: boolean;
   seedV: number;
+  pauses: Pause[];
   projectInfo: Record<string, ProjectInfo>;
 };
 
@@ -72,6 +74,7 @@ export const initial: State = {
   lastSurprise: 0,
   sakura: true,
   seedV: SEED_V,
+  pauses: [],
   projectInfo: {},
 };
 
@@ -181,6 +184,7 @@ export const deleteCard = (id: string) => update((s) => ({ ...s, cards: s.cards.
 export const setSprint = (project: string, n: number) => update((s) => ({ ...s, sprints: { ...s.sprints, [project]: Math.max(1, n) } }));
 
 export const patchProject = (id: string, p: ProjectInfo) => update((s) => ({ ...s, projectInfo: { ...s.projectInfo, [id]: { ...s.projectInfo[id], ...p } } }));
+export const setPause = (from: number, day: Pause["day"]) => update((s) => ({ ...s, pauses: [...s.pauses.filter((p) => p.from < from), { from, day }] }));
 export const toggleRest = (d: string) => update((s) => ({ ...s, rest: s.rest.includes(d) ? s.rest.filter((x) => x !== d) : [...s.rest, d] }));
 export const toggleCert = (id: string) => update((s) => ({ ...s, certDone: { ...s.certDone, [id]: !s.certDone[id] } }));
 export const addDeadline = (label: string, date: string) => update((s) => ({ ...s, deadlines: [...s.deadlines, { id: uid(), label, date }] }));

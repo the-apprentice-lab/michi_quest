@@ -32,6 +32,7 @@ function View({ n }: { n: number }) {
           {[...w.main, ...w.extra].map((id) => RES_BY_ID[id]).filter(Boolean).map((r) => <ResRow key={r.id} r={r} />)}
           {!w.main.length && !w.extra.length && <p className="muted">Rien d'obligatoire.</p>}
           <div className="card flat"><h3>Exercice du jeudi</h3><p>{w.practice}</p>{proj && <p className="muted">Projet : {proj.name}. <Link href={`/kanban?p=${proj.id}`}>Kanban</Link> · <Link href="/projets">Tous les projets</Link></p>}</div>
+          {n <= 8 && <p><Link href="/sites">Pratiquer Python et voir les vidéos recommandées</Link></p>}
           <h2>À écouter ou regarder</h2>
           {RESOURCES.filter((r) => r.type === "podcast" || r.type === "video").map((r) => <ResRow key={r.id} r={r} />)}
         </section>
@@ -51,7 +52,7 @@ function View({ n }: { n: number }) {
       <h2>Jour par jour</h2>
       <div className="grid g2">
         {days.map((d) => {
-          const p = planFor(d, app.rest);
+          const p = planFor(d, app.rest, app.pauses);
           return (
             <div key={d} className="card flat">
               <h3>{long(d)}</h3>

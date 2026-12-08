@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useApp, startTimer } from "@/lib/store";
 import { useToday } from "@/lib/useToday";
 import { planFor } from "@/lib/plan";
@@ -12,7 +12,16 @@ export default function Picker() {
   const day = useToday();
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
-  const planned = planFor(day, app.rest).tasks.filter((t) => t.kind === "learn" && !app.tasks[t.id]);
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const outside = (e: PointerEvent) => { if (!root.current?.contains(e.target as Node)) setOpen(false); };
+    const escape = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", escape); };
+  }, [open]);
+  const planned = planFor(day, app.rest, app.pauses).tasks.filter((t) => t.kind === "learn" && !app.tasks[t.id]);
   const begin = (r: Resource, goal?: number) => {
     window.open(r.url, "_blank", "noopener,noreferrer");
     startTimer(`res:${r.id}`, r.title, goal);
@@ -25,7 +34,7 @@ export default function Picker() {
       ? planned.map((t) => ({ r: RES_BY_ID[t.ref ?? ""], goal: t.minutes })).filter((x) => x.r)
       : FALLBACK.map((id) => ({ r: RES_BY_ID[id], goal: 30 }));
   return (
-    <div className="picker">
+    <div className="picker" ref={root}>
       <button className="btn small primary" aria-expanded={open} onClick={() => setOpen(!open)}>▶ Étudier</button>
       {open && (
         <div className="picker-menu card stack">
