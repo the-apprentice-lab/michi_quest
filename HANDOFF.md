@@ -7,7 +7,8 @@ Plateforme de suivi du parcours IA (14 déc. 2026 au 31 oct. 2027). Thème Japon
 
 ## État
 Branche `main`. Dépôt : `the-apprentice-lab/michi_quest` (public, recréé au format SHA-1). Pousser après chaque lot (accord donné).
-L'ancien dépôt `michi_quest_de` (SHA-256) est à supprimer par elle. Vercel ne pouvait pas le cloner.
+En ligne : https://michiquest-eta.vercel.app, déploiement automatique à chaque push (vérifié le 8 décembre).
+L'ancien dépôt `michi_quest_de` et le dossier `../michi_quest-git-sha256-sauvegarde` peuvent être supprimés par elle.
 
 ## Fait (lint, build, captures ordinateur et mobile)
 - Accueil : date qui change seule, calendrier cliquable avec mois, légende, examens et échéances, avance sur les jours suivants.
@@ -22,7 +23,7 @@ L'ancien dépôt `michi_quest_de` (SHA-256) est à supprimer par elle. Vercel ne
 - Clics sur « Commencer », dossier projet et édition de cartes.
 
 ## À faire ensuite
-1. Vérifier que Vercel est reconnecté et déploie, puis recueillir son retour d'usage.
+1. Tester la connexion par e-mail sur le site (page Compte), puis recueillir son retour d'usage.
 2. Vidéos choisies à la main par notion (aujourd'hui : recherche YouTube).
 3. Python après la semaine 8 : seulement via les exercices et projets, à confirmer avec elle.
 4. Modifier la plateforme en parlant à Claude sans ordinateur : serveur MCP prévu semaine 24.
@@ -34,8 +35,8 @@ L'ancien dépôt `michi_quest_de` (SHA-256) est à supprimer par elle. Vercel ne
 - Le code Supabase côté serveur proposé par leur tableau de bord n'est pas utilisé.
 
 ## En attente d'elle
-- Variables `NEXT_PUBLIC_SUPABASE_*` sur Vercel, `supabase/schema.sql`, Redirect URLs.
-- Prix des examens Google à revérifier avant inscription.
+- Confirmer `grant ... to authenticated` exécuté, Site URL et Redirect URLs réglées.
+- Garder ou non les examens Google (payants, prix à revérifier).
 
 ## Pièges
 - Ne pas créer de dépôt au format Git SHA-256 : le clonage échouait sur Vercel.
