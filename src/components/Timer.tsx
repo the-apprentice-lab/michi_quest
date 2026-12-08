@@ -1,6 +1,7 @@
 "use client";
+import Picker from "./Picker";
 import { useEffect, useState } from "react";
-import { useApp, startTimer, stopTimer } from "@/lib/store";
+import { useApp, stopTimer } from "@/lib/store";
 import { RESOURCES } from "@/data/resources";
 import { GLOSSARY } from "@/data/glossary";
 
@@ -19,7 +20,6 @@ export const tagLabel = (tag: string) => {
 export default function Timer() {
   const { timer } = useApp();
   const [now, setNow] = useState(0);
-  const [tag, setTag] = useState("libre");
   useEffect(() => {
     setNow(Date.now());
     if (!timer) return;
@@ -32,20 +32,10 @@ export default function Timer() {
       <div className="timer run" role="timer" aria-label="Chronomètre de session en cours">
         <span className="pulse" aria-hidden="true" />
         <span className="muted" style={{ maxWidth: 170, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{timer.label}</span>
-        <span className="t">{hms(now - timer.start)}</span>
+        <span className="t">{!timer.goal ? hms(now - timer.start) : now - timer.start < timer.goal * 60000 ? hms(timer.goal * 60000 - (now - timer.start) + 999) : `+${hms(now - timer.start - timer.goal * 60000)}`}</span>
         <button className="btn small primary" onClick={stopTimer}>Stop</button>
       </div>
     );
   }
-  return (
-    <div className="timer">
-      <label className="sr" style={{ position: "absolute", left: -9999 }} htmlFor="timer-tag">Sujet de la session</label>
-      <select id="timer-tag" value={tag} onChange={(e) => setTag(e.target.value)} style={{ width: 190, padding: "4px 8px" }}>
-        <option value="libre">Session libre</option>
-        <optgroup label="Ressources">{RESOURCES.filter((r) => r.hours > 0).map((r) => <option key={r.id} value={`res:${r.id}`}>{r.title}</option>)}</optgroup>
-        <optgroup label="Concepts">{GLOSSARY.map((t) => <option key={t.id} value={`term:${t.id}`}>{t.term}</option>)}</optgroup>
-      </select>
-      <button className="btn small primary" onClick={() => startTimer(tag, tagLabel(tag))}>Démarrer</button>
-    </div>
-  );
+  return <Picker />;
 }

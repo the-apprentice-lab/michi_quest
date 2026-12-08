@@ -2,7 +2,7 @@
 import Mounted from "@/components/Mounted";
 import ResRow from "@/components/ResRow";
 import { useApp } from "@/lib/store";
-import { PLATFORMS } from "@/data/platforms";
+import { PLATFORMS, KIND_LABEL } from "@/data/platforms";
 import { RESOURCES } from "@/data/resources";
 
 function View() {
@@ -12,16 +12,21 @@ function View() {
   return (
     <>
       <div className="page-head"><h1>Sites et plateformes</h1><p>Tes liens, pourquoi ils sont là et quand les ouvrir. En dessous : le suivi de chaque cours par plateforme.</p></div>
-      <div className="grid g3">
-        {PLATFORMS.map((p) => (
-          <div key={p.id} className="card flat">
-            <div className="row sp"><h3>{p.name}</h3><span className={`chip ${p.kind === "fun" ? "neon" : p.kind === "veille" ? "pink" : "blue"}`}>{{ fun: "plaisir", learn: "cours", ref: "référence", veille: "veille" }[p.kind]}</span></div>
-            <p className="muted">{p.why}</p>
-            <small className="dim">{p.when}</small>
-            <div style={{ marginTop: 8 }}><a className="btn small" href={p.url} target="_blank" rel="noreferrer">Ouvrir</a></div>
+      {(Object.keys(KIND_LABEL) as (keyof typeof KIND_LABEL)[]).map((k) => (
+        <section key={k} style={{ marginBottom: 24 }}>
+          <h2>{KIND_LABEL[k]}</h2>
+          <div className="grid g3">
+            {PLATFORMS.filter((p) => p.kind === k).map((p) => (
+              <div key={p.id} className="card flat tile">
+                <h3>{p.name}</h3>
+                <p className="muted">{p.why}</p>
+                <small className="dim">{p.when}</small>
+                <a className="btn small" href={p.url} target="_blank" rel="noreferrer">Ouvrir</a>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+        </section>
+      ))}
       <hr className="wave" />
       <h2>Suivi par plateforme</h2>
       <div className="stack">

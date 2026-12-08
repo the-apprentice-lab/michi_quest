@@ -10,7 +10,8 @@ export default function Compte() {
   if (!syncConfigured)
     return (
       <main>
-        <h1>Sauvegarde en ligne</h1>
+        <h1>Mon compte</h1>
+        <p className="muted">Cette page sert à te connecter pour retrouver ta progression sur tous tes appareils.</p>
         <div className="card">
           <p>La sauvegarde n'est pas encore configurée. Tes données restent dans ce navigateur uniquement.</p>
           <p>Il faut créer un projet Supabase gratuit puis renseigner <code>NEXT_PUBLIC_SUPABASE_URL</code> et <code>NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code> sur Vercel. Le pas à pas est dans le README, section « Sauvegarde en ligne ».</p>
@@ -20,7 +21,8 @@ export default function Compte() {
 
   return (
     <main>
-      <h1>Sauvegarde en ligne</h1>
+      <h1>Mon compte</h1>
+      <p className="muted">Connecte-toi pour retrouver ta progression sur tous tes appareils.</p>
       <div className="card">
         {info.email ? (
           <>

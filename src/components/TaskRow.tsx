@@ -14,6 +14,10 @@ export default function TaskRow({ task }: { task: Task }) {
   const res = task.kind === "learn" || task.kind === "bonus" ? RES_BY_ID[task.ref ?? ""] : undefined;
   const terms = task.kind === "vocab" || task.kind === "flash" ? (task.ref ?? "").split(",").filter(Boolean).map((id) => TERM_BY_ID[id]).filter(Boolean) : [];
   const proj = task.kind === "project" && task.ref ? PROJECT_BY_ID[task.ref] : undefined;
+  const start = () => {
+    if (res) window.open(res.url, "_blank", "noopener,noreferrer");
+    startTimer(res ? `res:${res.id}` : "libre", res ? res.title : task.label, task.minutes);
+  };
   return (
     <div className={`task ${done ? "done" : ""}`}>
       <button className="check" role="checkbox" aria-checked={done} aria-label={`${done ? "Décocher" : "Cocher"} : ${task.label}`} onClick={() => toggleTask(task.id)} />
@@ -25,7 +29,7 @@ export default function TaskRow({ task }: { task: Task }) {
         {terms.length > 0 && <div className="row" style={{ marginTop: 6 }}>{terms.map((t) => <Link key={t.id} href={`/glossaire#${t.id}`} className="chip blue">{t.term}</Link>)}</div>}
         {task.kind === "quiz" || task.kind === "monthquiz" ? <div style={{ marginTop: 6 }}><Link className="btn small primary" href="/quiz">Lancer le quiz</Link></div> : null}
       </div>
-      {res && !app.timer ? <button className="btn small" onClick={() => startTimer(`res:${res.id}`, res.title)} title="Démarrer le chronomètre sur cette ressource">Chrono</button> : <span />}
+      {!done && !app.timer ? <button className="btn small primary" onClick={start} title={res ? `Ouvre ${res.provider} et démarre le chronomètre` : "Démarre le chronomètre"}>Commencer</button> : <span />}
     </div>
   );
 }

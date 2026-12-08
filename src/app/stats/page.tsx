@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useRef, useState } from "react";
 import Mounted from "@/components/Mounted";
-import { LineChart, Bars } from "@/components/Charts";
+import { LineChart, Bars, ChartLegend } from "@/components/Charts";
 import { tagLabel } from "@/components/Timer";
 import { useApp, getState, replaceAll, addDeadline, deleteDeadline, addManualSession, removeSession, setSakura, State } from "@/lib/store";
 import { curve, overall, sessionMinutes, streak } from "@/lib/progress";
@@ -63,7 +63,7 @@ function View() {
         <div className="card kpi"><small className="muted">Ressources terminées</small><span className="big">{doneRes}<small> / {RESOURCES.filter((r) => r.hours > 0).length}</small></span></div>
       </div>
       <div className="grid g2">
-        <section className="card"><h3>Courbe d'avancement</h3><LineChart data={data} /><div className="row"><span className="chip neon">fait</span><span className="chip">prévu</span><span className="chip pink">série : {streak(app)} j</span></div></section>
+        <section className="card"><h3>Courbe d'avancement</h3><LineChart data={data} /><ChartLegend /><span className="chip pink">série : {streak(app)} j</span></section>
         <section className="card"><h3>Maîtrise par domaine (% acquis)</h3><Bars items={byCat} unit="%" color="#e9ff3d" /></section>
         <section className="card"><h3>Temps par concept</h3><Bars items={concepts} /></section>
         <section className="card"><h3>Temps par cours ou ressource</h3><Bars items={courses} color="#55d0ff" /></section>

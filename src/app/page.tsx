@@ -1,54 +1,40 @@
 "use client";
 import Link from "next/link";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import Mounted from "@/components/Mounted";
 import Mochi from "@/components/Mochi";
-import TaskRow from "@/components/TaskRow";
-import { LineChart, Ring } from "@/components/Charts";
-import { useApp, toggleRest, toggleTask } from "@/lib/store";
-import { today, long, diffDays, addDays, parse, pad, weekday, short } from "@/lib/dates";
+import Calendar from "@/components/Calendar";
+import DayPanel from "@/components/DayPanel";
+import Rewards from "@/components/Rewards";
+import { LineChart, Ring, ChartLegend } from "@/components/Charts";
+import { useApp, toggleTask } from "@/lib/store";
+import { long, diffDays, short } from "@/lib/dates";
 import { planFor, weekOf, phaseOfWeek } from "@/lib/plan";
 import { dayStats, streak, curve, weekProgress, sessionMinutes } from "@/lib/progress";
+import { useToday } from "@/lib/useToday";
 import { CONFIG } from "@/data/config";
 import { WEEK_BY_N } from "@/data/weeks";
 import { CERTS } from "@/data/certs";
 import { PROJECT_BY_ID } from "@/data/projects";
 
-function Calendar({ monthOf }: { monthOf: string }) {
-  const app = useApp();
-  const d0 = parse(monthOf);
-  const y = d0.getFullYear(), m = d0.getMonth();
-  const first = new Date(y, m, 1);
-  const lead = (first.getDay() + 6) % 7;
-  const days = new Date(y, m + 1, 0).getDate();
-  const t = today();
-  const cells: React.ReactNode[] = ["L", "M", "M", "J", "V", "S", "D"].map((h, i) => <div key={"h" + i} className="head">{h}</div>);
-  for (let i = 0; i < lead; i++) cells.push(<div key={"e" + i} style={{ background: "none" }} />);
-  for (let d = 1; d <= days; d++) {
-    const ds = `${y}-${pad(m + 1)}-${pad(d)}`;
-    const st = dayStats(ds, app);
-    const cls = [st.plan.before || st.plan.after ? "" : st.rest ? "rest" : st.complete ? "full" : st.done + st.extra > 0 ? "part" : "", ds === t ? "today" : ""].join(" ");
-    cells.push(<div key={ds} className={cls} title={st.rest ? st.plan.restLabel : `${Math.round(st.done)} min sur ${st.total}`}>{d}</div>);
-  }
-  return <div className="cal" role="img" aria-label="Calendrier du mois : jaune fait, rose partiel, bleu repos">{cells}</div>;
-}
-
-
 const PRE = [
   "Installer ou vérifier Python 3.12+, Node 20+, Git, un éditeur",
   "Créer l'organisation GitHub et y pousser michi_quest et monomi_daily",
   "Déployer michi_quest et monomi_daily sur Vercel (gratuit)",
-  "Demander à l'équipe si Veepee est dans le Claude Partner Network",
-  "Créer un compte Anthropic Academy (anthropic.skilljar.com)",
+  "Demander à l'équipe si l'entreprise est dans le Claude Partner Network",
+  "Créer un compte Claude Academy (academy.claude.com)",
   "Choisir où et quand tu fais tes 1h30 la semaine prochaine",
 ];
 function PreStart() {
   const app = useApp();
+  if (PRE.every((_, i) => app.tasks[`pre#${i}`])) return <p role="status">🎉 Mise en route terminée. En attendant lundi : un jeu CSS dans <Link href="/sites">Sites</Link> ou un coup d'œil au premier jour.</p>;
   return (
     <div className="stack">
+      {PRE.filter((_, i) => !app.tasks[`pre#${i}`]).length < PRE.length && <small className="muted">{PRE.filter((_, i) => app.tasks[`pre#${i}`]).length} / {PRE.length} faites</small>}
       {PRE.map((l, i) => {
         const id = `pre#${i}`;
         const done = !!app.tasks[id];
+        if (done) return null;
         return (
           <div key={id} className={`task ${done ? "done" : ""}`} style={{ gridTemplateColumns: "30px 1fr" }}>
             <button className="check" role="checkbox" aria-checked={done} aria-label={l} onClick={() => toggleTask(id)} />
@@ -62,7 +48,10 @@ function PreStart() {
 
 function Home() {
   const app = useApp();
-  const t = today();
+  const t = useToday();
+  const [picked, setPicked] = useState<string | null>(null);
+  const day = picked ?? t;
+  const setDay = (d: string) => setPicked(d === t ? null : d);
   const plan = planFor(t, app.rest);
   const wn = weekOf(t);
   const wk = wn ? WEEK_BY_N[wn] : null;
@@ -103,17 +92,16 @@ function Home() {
       </div>
 
       <div className="grid g2">
-        <section className="card" aria-labelledby="today">
-          <div className="row sp"><h2 id="today">Aujourd'hui</h2>{wk && <span className="chip" style={{ borderColor: phase?.color, color: phase?.color }}>Semaine {wk.n} · {phase?.short}</span>}</div>
-          {plan.before && (<><p className="muted">Début dans {startsIn} jour{startsIn > 1 ? "s" : ""}, le lundi {short(CONFIG.start)}. D'ici là, la mise en route :</p><PreStart /></>)}
-          {plan.rest && <p className="muted">Pas de session. Si tu as quand même envie de lire, ouvre les <Link href="/glossaire">mots</Link> sans pression.</p>}
-          <div className="stack">{plan.tasks.map((k) => <TaskRow key={k.id} task={k} />)}</div>
-          {!plan.rest && !plan.before && !plan.after && (
-            <div className="row sp" style={{ marginTop: 12 }}>
-              <small className="muted">{Math.round(st.done)} / {st.total} min faites</small>
-              <button className="btn small ghost" onClick={() => toggleRest(t)}>{app.rest.includes(t) ? "Reprendre aujourd'hui" : "Je prends un jour de repos"}</button>
+        <section className="stack" id="jour">
+          {plan.before && day === t && (
+            <div className="card">
+              <p className="muted">Début dans {startsIn} jour{startsIn > 1 ? "s" : ""}, le {long(CONFIG.start)}. D'ici là, la mise en route :</p>
+              <PreStart />
+              <button className="btn small primary" style={{ marginTop: 12 }} onClick={() => setDay(CONFIG.start)}>Voir le premier jour</button>
             </div>
           )}
+          {!(plan.before && day === t) && <DayPanel date={day} onSelect={setDay} />}
+          <Rewards />
         </section>
 
         <section className="stack">
@@ -130,9 +118,7 @@ function Home() {
             </div>
           )}
           <div className="card">
-            <h3>Ce mois-ci</h3>
-            <Calendar monthOf={t} />
-            <div className="row" style={{ marginTop: 8 }}><span className="chip neon">fait</span><span className="chip pink">partiel</span><span className="chip blue">repos</span></div>
+            <Calendar key={day.slice(0, 7)} selected={day} onSelect={setDay} />
           </div>
         </section>
       </div>
@@ -141,7 +127,7 @@ function Home() {
         <section className="card">
           <h3>Courbe d'avancement</h3>
           <LineChart data={data} />
-          <div className="row"><span className="chip neon">fait</span><span className="chip">prévu</span></div>
+          <ChartLegend />
         </section>
         <section className="stack">
           {nextCert && (

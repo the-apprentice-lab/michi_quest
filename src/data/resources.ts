@@ -1,4 +1,4 @@
-export type ResType = "cours" | "video" | "doc" | "exercice" | "cert" | "article" | "plateforme" | "livre";
+export type ResType = "cours" | "video" | "doc" | "exercice" | "cert" | "article" | "plateforme" | "livre" | "podcast";
 
 export type Resource = {
   id: string;
@@ -14,26 +14,24 @@ export type Resource = {
 const R = (id: string, title: string, provider: string, url: string, type: ResType, hours: number, extra: Partial<Resource> = {}): Resource => ({ id, title, provider, url, type, hours, ...extra });
 
 export const RESOURCES: Resource[] = [
-  // Anthropic Academy (gratuit, certificat de complétion)
-  R("claude101", "Claude 101", "Anthropic Academy", "https://anthropic.skilljar.com/claude-101", "cours", 1.5, { cert: true }),
-  R("ai-fluency", "AI Fluency: Framework & Foundations", "Anthropic Academy", "https://anthropic.skilljar.com/ai-fluency-framework-foundations", "cours", 3, { cert: true }),
-  R("cc101", "Claude Code 101", "Anthropic Academy", "https://anthropic.skilljar.com/", "cours", 1.5, { cert: true, note: "Chercher le titre sur la page, l'URL exacte peut changer." }),
-  R("cc-action", "Claude Code in Action", "Anthropic Academy", "https://anthropic.skilljar.com/claude-code-in-action", "cours", 2, { cert: true }),
-  R("claude-api", "Building with the Claude API", "Anthropic Academy", "https://anthropic.skilljar.com/claude-with-the-anthropic-api", "cours", 8, { cert: true, note: "84 leçons, environ 8 h de vidéo, 10 quiz." }),
-  R("mcp-intro", "Introduction to Model Context Protocol", "Anthropic Academy", "https://anthropic.skilljar.com/introduction-to-model-context-protocol", "cours", 1.5, { cert: true }),
-  R("mcp-adv", "Model Context Protocol: Advanced Topics", "Anthropic Academy", "https://anthropic.skilljar.com/", "cours", 1.5, { cert: true, note: "Chercher le titre sur la page." }),
-  R("skills", "Introduction to Agent Skills", "Anthropic Academy", "https://anthropic.skilljar.com/introduction-to-agent-skills", "cours", 1, { cert: true }),
-  R("subagents", "Introduction to Subagents", "Anthropic Academy", "https://anthropic.skilljar.com/introduction-to-subagents", "cours", 1, { cert: true }),
-  R("claude-gcp", "Claude on Google Cloud", "Anthropic Academy", "https://anthropic.skilljar.com/", "cours", 3, { cert: true, note: "Utile pour Vertex AI." }),
-  R("ai-limits", "AI Capabilities and Limitations", "Anthropic Academy", "https://anthropic.skilljar.com/", "cours", 1.5, { cert: true }),
-  R("ai-builders", "AI Fluency for Builders", "Anthropic Academy", "https://anthropic.skilljar.com/", "cours", 2, { cert: true }),
+  // Claude Academy (gratuit, certificat de complétion)
+  R("claude101", "Claude 101", "Claude Academy", "https://academy.claude.com/fr/courses/claude-101", "cours", 1.5, { cert: true }),
+  R("ai-fluency", "AI Fluency: Framework & Foundations", "Claude Academy", "https://academy.claude.com/fr/courses/ai-fluency-framework-foundations", "cours", 3, { cert: true }),
+  R("cc101", "Claude Code 101", "Claude Academy", "https://academy.claude.com/fr/courses/claude-code-101", "cours", 1.5, { cert: true }),
+  R("cc-action", "Claude Code in Action", "Claude Academy", "https://academy.claude.com/fr/courses/claude-code-in-action", "cours", 2, { cert: true }),
+  R("claude-api", "Building with the Claude API", "Claude Academy", "https://academy.claude.com/fr/courses/building-with-the-claude-api", "cours", 8, { cert: true, note: "84 leçons, environ 8 h de vidéo, 10 quiz." }),
+  R("mcp-intro", "Introduction to Model Context Protocol", "Claude Academy", "https://academy.claude.com/fr/courses/introduction-to-model-context-protocol", "cours", 1.5, { cert: true }),
+  R("mcp-adv", "Model Context Protocol: Advanced Topics", "Claude Academy", "https://academy.claude.com/fr/courses/model-context-protocol-advanced-topics", "cours", 1.5, { cert: true }),
+  R("skills", "Introduction to Agent Skills", "Claude Academy", "https://academy.claude.com/fr/courses/introduction-to-agent-skills", "cours", 1, { cert: true }),
+  R("subagents", "Introduction to Subagents", "Claude Academy", "https://academy.claude.com/fr/courses/introduction-to-subagents", "cours", 1, { cert: true }),
+  R("claude-gcp", "Claude on Google Cloud", "Claude Academy", "https://academy.claude.com/fr/courses/claude-with-google-cloud-s-vertex-ai", "cours", 3, { cert: true, note: "Utile pour Vertex AI." }),
+  R("ai-limits", "AI Capabilities and Limitations", "Claude Academy", "https://academy.claude.com/fr/courses/ai-capabilities-and-limitations", "cours", 1.5, { cert: true }),
+  R("ai-builders", "AI Fluency for Builders", "Claude Academy", "https://academy.claude.com/fr/courses/ai-fluency-for-builders", "cours", 2, { cert: true }),
   R("anthropic-gh", "Anthropic courses (notebooks)", "GitHub", "https://github.com/anthropics/courses", "exercice", 6, { note: "Prompt engineering, tool use, évaluations en notebooks." }),
-  R("claude-cert", "Claude Certification Program (CCDV-F, CCAR-F, CCAR-P)", "Anthropic Partner Academy", "https://anthropic-partners.skilljar.com/page/partner-certifications", "cert", 0, { cert: true, note: "Réservé aux employés d'organisations du Claude Partner Network, email pro requis, anglais seulement." }),
-  R("claude-cert-faq", "FAQ certifications Claude", "Anthropic Partner Academy", "https://anthropic-partners.skilljar.com/page/faq-certifications", "doc", 0.3),
   R("building-agents", "Building effective agents", "Anthropic", "https://www.anthropic.com/engineering/building-effective-agents", "article", 0.7),
   R("ctx-retrieval", "Contextual Retrieval", "Anthropic", "https://www.anthropic.com/news/contextual-retrieval", "article", 0.5),
-  R("prompt-docs", "Prompt engineering overview", "Claude Docs", "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview", "doc", 2),
-  R("cc-docs", "Claude Code documentation", "Claude Docs", "https://docs.claude.com/en/docs/claude-code/overview", "doc", 2),
+  R("prompt-docs", "Prompt engineering overview", "Claude Docs", "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview", "doc", 2),
+  R("cc-docs", "Claude Code documentation", "Claude Docs", "https://code.claude.com/docs/en/overview", "doc", 2),
   R("mcp-docs", "Model Context Protocol (docs)", "modelcontextprotocol.io", "https://modelcontextprotocol.io", "doc", 2),
 
   // Python, terminal, dev
@@ -95,7 +93,7 @@ export const RESOURCES: Resource[] = [
   R("gcp-genai-leader", "Google Cloud Generative AI Leader (examen)", "Google Cloud", "https://cloud.google.com/learn/certification/generative-ai-leader", "cert", 8, { cert: true, note: "Examen environ 99 $, fondations. Rapide et reconnu." }),
   R("gcp-ace", "Google Cloud Associate Cloud Engineer (examen)", "Google Cloud", "https://cloud.google.com/learn/certification/cloud-engineer", "cert", 40, { cert: true, note: "Examen environ 125 $. Utile pour l'infra et le CV en Suisse." }),
   R("gcp-pmle", "Google Cloud Professional Machine Learning Engineer", "Google Cloud", "https://cloud.google.com/learn/certification/machine-learning-engineer", "cert", 80, { cert: true, note: "Environ 200 $. Objectif long terme après le parcours." }),
-  R("skillsboost", "Google Cloud Skills Boost", "Google Cloud", "https://www.cloudskillsboost.google/", "plateforme", 0, { note: "Parcours GenAI gratuits pour préparer les examens." }),
+  R("skillsboost", "Google Skills", "Google Cloud", "https://www.skills.google/", "plateforme", 0, { note: "Parcours GenAI gratuits pour préparer les examens." }),
   R("google-learning", "Google : apprentissage pour le travail", "Google", "https://learning.google/work/", "plateforme", 0),
   R("ibm", "IBM SkillsBuild", "IBM", "https://skillsbuild.org/", "plateforme", 0, { cert: true, note: "Badges gratuits, bon complément pour le CV." }),
 
@@ -103,7 +101,12 @@ export const RESOURCES: Resource[] = [
   R("fde-kdn", "7 étapes pour devenir Forward Deployed Engineer", "KDnuggets", "https://www.kdnuggets.com/7-steps-to-become-a-forward-deployed-engineer-in-2026", "article", 0.5),
   R("fde-datacamp", "Forward Deployed Engineer : rôle et compétences", "DataCamp", "https://www.datacamp.com/blog/what-is-forward-deployed-engineer", "article", 0.5),
   R("thenewstack-fde", "FDE, le métier IA le plus chaud", "The New Stack", "https://thenewstack.io/forward-deployed-engineer-fde-openai-google/", "article", 0.5),
-  R("ai-adoption", "Rapport MIT NANDA sur les pilotes IA en entreprise", "MIT", "https://www.scaler.com/topics/forward-deployed-engineer-skills/", "article", 0.5, { note: "Résumé cité dans l'article Scaler : 95 % des pilotes échouent, la cause est l'écart d'apprentissage." }),
+  R("ai-adoption", "Pilotes IA en entreprise : résumé du rapport MIT NANDA", "Scaler", "https://www.scaler.com/topics/forward-deployed-engineer-skills/", "article", 0.5, { note: "Résumé cité dans l'article Scaler : 95 % des pilotes échouent, la cause est l'écart d'apprentissage." }),
+
+  R("ifttd", "IFTTD : If This Then Dev", "IFTTD", "https://www.ifttd.io/", "podcast", 1, { note: "En français, métier et architecture." }),
+  R("latent-space", "Latent Space", "Latent Space", "https://www.latent.space/podcast", "podcast", 1, { note: "En anglais, ingénierie IA." }),
+  R("practical-ai", "Practical AI", "Practical AI", "https://practicalai.show/", "podcast", 1, { note: "En anglais, IA appliquée." }),
+  R("talk-python", "Talk Python To Me", "Talk Python", "https://talkpython.fm/", "podcast", 1, { note: "En anglais, Python." }),
 ];
 
 export const RES_BY_ID: Record<string, Resource> = Object.fromEntries(RESOURCES.map((r) => [r.id, r]));

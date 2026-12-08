@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "tsc --noEmit && tsx scripts/check-data.ts",
     "roadmap:md": "tsx scripts/gen-roadmap-md.ts",
-    "check:data": "tsx scripts/check-data.ts"
+    "check:data": "tsx scripts/check-data.ts",
+    "check:links": "tsx scripts/check-links.ts"
   },
   "dependencies": {
     "@fontsource/nunito": "^5.3.1",

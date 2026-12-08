@@ -2,8 +2,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, ReactNode } from "react";
-import { useApp, noteVisit } from "@/lib/store";
-import { today, diffDays } from "@/lib/dates";
+import { useApp, noteVisit, setSakura } from "@/lib/store";
+import { diffDays } from "@/lib/dates";
+import { useToday } from "@/lib/useToday";
 import { CONFIG } from "@/data/config";
 import Timer from "./Timer";
 import Sakura from "./Sakura";
@@ -13,10 +14,10 @@ import { startSync, syncConfigured, useSyncInfo } from "@/lib/sync";
 const NAV = [
   { href: "/", k: "今", t: "Jour" },
   { href: "/parcours", k: "道", t: "Parcours" },
+  { href: "/projets", k: "作", t: "Projets" },
   { href: "/glossaire", k: "語", t: "Mots" },
   { href: "/quiz", k: "試", t: "Quiz" },
   { href: "/kanban", k: "板", t: "Kanban" },
-  { href: "/notes", k: "帳", t: "Notes" },
   { href: "/stats", k: "計", t: "Stats" },
   { href: "/certifs", k: "証", t: "Certifs" },
   { href: "/sites", k: "遊", t: "Sites" },
@@ -26,11 +27,13 @@ const NAV = [
 export default function Shell({ children }: { children: ReactNode }) {
   const path = usePathname();
   const app = useApp();
-  useEffect(() => noteVisit(today()), []);
+  const day = useToday();
+  useEffect(() => noteVisit(day), [day]);
   useEffect(() => startSync(), []);
   const sync = useSyncInfo();
-  const [left, setLeft] = useState<number | null>(null);
-  useEffect(() => setLeft(diffDays(today(), CONFIG.majorCertTarget)), []);
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  const left = ready ? diffDays(day, CONFIG.majorCertTarget) : null;
   return (
     <div className="shell">
       <Sakura />
@@ -48,6 +51,7 @@ export default function Shell({ children }: { children: ReactNode }) {
           <Link href="/compte" className={`chip ${sync.status === "ok" ? "green" : sync.status === "error" ? "pink" : ""}`} style={{ textDecoration: "none" }}>
             {!syncConfigured ? "local seulement" : sync.status === "ok" ? "sauvegardé" : sync.status === "syncing" ? "synchro…" : sync.status === "error" ? "erreur de synchro" : "non connectée"}
           </Link>
+          <button className="btn small ghost" aria-pressed={app.sakura} onClick={() => setSakura(!app.sakura)}>{app.sakura ? "🌸 Couper les pétales" : "🌸 Remettre les pétales"}</button>
           <Timer />
         </header>
         {children}

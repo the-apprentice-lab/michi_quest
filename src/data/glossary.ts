@@ -250,3 +250,6 @@ const T: [string, string, Cat, number, string][] = [
 export const GLOSSARY: Term[] = T.map(([id, term, cat, w, def]) => ({ id, term, cat, w, def }));
 export const TERM_BY_ID: Record<string, Term> = Object.fromEntries(GLOSSARY.map((t) => [t.id, t]));
 export const termsOfWeek = (n: number) => GLOSSARY.filter((t) => t.w === n);
+
+export const explainUrl = (term: string) => `https://fr.wikipedia.org/w/index.php?search=${encodeURIComponent(term.replace(/\s*\(.*\)/, ""))}`;
+export const videoUrl = (term: string) => `https://www.youtube.com/results?search_query=${encodeURIComponent(term + " explication français")}`;

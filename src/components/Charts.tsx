@@ -18,6 +18,15 @@ export function LineChart({ data, w = 640, h = 220 }: { data: { d: string; plann
   );
 }
 
+export function ChartLegend() {
+  return (
+    <div className="row legend">
+      <span><i className="line done" />Trait jaune plein : heures que tu as faites (cumul)</span>
+      <span><i className="line plan" />Pointillés violets : heures prévues par le plan (cumul)</span>
+    </div>
+  );
+}
+
 export function Bars({ items, unit = "min", color = "#ff6fb7" }: { items: { label: string; value: number }[]; unit?: string; color?: string }) {
   const max = Math.max(1, ...items.map((i) => i.value));
   if (!items.length) return <p className="muted">Pas encore de données. Démarre le chronomètre sur une ressource ou un concept.</p>;

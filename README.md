@@ -2,7 +2,7 @@
 
 道 *michi* : le chemin.
 
-Ton cockpit d'apprentissage : plan quotidien de 90 minutes, chrono par concept, glossaire à cartes, quiz de la semaine, du mois et quiz surprise, kanban à sprints, notes, statistiques, suivi des certifications. 47 semaines, du 14 décembre 2026 au 31 octobre 2027.
+Ton cockpit d'apprentissage : plan quotidien de 90 minutes, chrono par concept, glossaire à cartes, quiz de la semaine, du mois et quiz surprise, kanban à sprints, dossiers de projets, statistiques, suivi des certifications. 47 semaines, du 14 décembre 2026 au 31 octobre 2027.
 
 
 ## Lancer en local
@@ -17,6 +17,9 @@ npm run lint    # types + cohérence des données
 2. Dans ce dossier : `git init`, `git add .`, `git commit -m "Michi Quest v1"`, `git remote add origin <url>`, `git push -u origin main`.
 3. Sur vercel.com, "Add New Project", choisis le dépôt, laisse les réglages par défaut (Next.js détecté). Chaque `git push` redéploie.
 4. La CI GitHub (`.github/workflows/ci.yml`) vérifie les types, les données et le build à chaque push.
+
+## Reprendre une session avec Claude
+`HANDOFF.md` résume l’état du projet. `npm run check:links` teste les liens.
 
 ## Données et sauvegarde
 Tout ce que tu coches, chronomètres ou écris est gardé dans le navigateur. Exporte un JSON depuis la page Stats de temps en temps. La synchronisation Supabase est la première grosse carte du kanban (schéma prêt dans `supabase/schema.sql`).

@@ -1,8 +1,9 @@
 "use client";
 import { useMemo, useState, useEffect } from "react";
 import Mounted from "@/components/Mounted";
-import { GLOSSARY, CAT_LABEL, Cat, Term } from "@/data/glossary";
-import { useApp, setMastery, cycleMastery } from "@/lib/store";
+import { GLOSSARY, CAT_LABEL, Cat, Term, explainUrl, videoUrl } from "@/data/glossary";
+import { useApp, setMastery } from "@/lib/store";
+import { WEEK_BY_N } from "@/data/weeks";
 import { weekOf } from "@/lib/plan";
 import { today } from "@/lib/dates";
 
@@ -37,7 +38,7 @@ function View() {
   useEffect(() => { if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "center" }); }, []);
   return (
     <>
-      <div className="page-head"><h1>Glossaire</h1><p>{GLOSSARY.length} mots, introduits au fil des semaines. Clique les pastilles pour marquer ta maîtrise : un rond rose, c'est « en cours », deux ronds jaunes, c'est « acquis ».</p></div>
+      <div className="page-head"><h1>Glossaire</h1><p>{GLOSSARY.length} mots, introduits au fil des semaines. Ils sont rangés dans l'ordre du parcours : chaque étape s'appuie sur les précédentes. Regarde une vidéo, explique le mot à voix haute, puis note où tu en es.</p></div>
       <div className="row" style={{ marginBottom: 12 }}><span className="chip">{counts[0]} pas acquis</span><span className="chip pink">{counts[1]} en cours</span><span className="chip neon">{counts[2]} acquis</span></div>
       <div className="grid g4" style={{ marginBottom: 12 }}>
         <label className="field">Recherche<input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="ex : cache" /></label>
@@ -50,13 +51,21 @@ function View() {
         <button className="tab" aria-pressed={mode === "cartes"} onClick={() => setMode("cartes")}>Cartes</button>
       </div>
       {mode === "cartes" ? <Flash list={list} /> : (
-        <div className="grid g3">
-          {list.map((t) => (
-            <div key={t.id} id={t.id} className="term" data-m={app.mastery[t.id] ?? 0}>
-              <div className="row sp"><b>{t.term}</b><button className="mastery" data-m={app.mastery[t.id] ?? 0} onClick={() => cycleMastery(t.id)} aria-label={`Maîtrise de ${t.term} : ${["pas acquis", "en cours", "acquis"][app.mastery[t.id] ?? 0]}. Cliquer pour changer.`}><i /><i /></button></div>
-              <small className="muted">{t.def}</small>
-              <div className="row"><span className="chip">{CAT_LABEL[t.cat]}</span><span className="chip">S{t.w}</span></div>
-            </div>
+        <div className="stack">
+          {[...new Set(list.map((t) => t.w))].sort((a, b) => a - b).map((w) => (
+            <section key={w}>
+              <h2>Étape semaine {w} · {WEEK_BY_N[w]?.title}</h2>
+              <div className="grid g3">
+                {list.filter((t) => t.w === w).map((t) => (
+                  <div key={t.id} id={t.id} className="term" data-m={app.mastery[t.id] ?? 0}>
+                    <div className="row sp"><b>{t.term}</b><span className="chip">{CAT_LABEL[t.cat]}</span></div>
+                    <small className="muted">{t.def}</small>
+                    <div className="row"><a href={videoUrl(t.term)} target="_blank" rel="noreferrer">▶ Vidéos YouTube</a><a href={explainUrl(t.term)} target="_blank" rel="noreferrer">Article</a></div>
+                    <div className="levels" role="group" aria-label={`Ta maîtrise de ${t.term}`}>{["À apprendre", "En cours", "Acquis"].map((l, m) => <button key={l} data-m={m} aria-pressed={(app.mastery[t.id] ?? 0) === m} onClick={() => setMastery(t.id, m as 0 | 1 | 2)}>{l}</button>)}</div>
+                  </div>
+                ))}
+              </div>
+            </section>
           ))}
           {!list.length && <p className="muted">Aucun mot avec ces filtres.</p>}
         </div>

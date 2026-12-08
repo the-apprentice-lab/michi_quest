@@ -15,8 +15,10 @@ Python depuis zéro, terminal, Git, CI/CD de base, premier contact structuré av
 Poser l'environnement, voir ce qu'est un LLM et comment parler à Claude.
 
 Ressources :
-- [Claude 101](https://anthropic.skilljar.com/claude-101) (Anthropic Academy, ~1.5 h)
-- [AI Fluency: Framework & Foundations](https://anthropic.skilljar.com/ai-fluency-framework-foundations) (Anthropic Academy, ~3 h)
+- [Claude 101](https://academy.claude.com/fr/courses/claude-101) (Claude Academy, ~1.5 h)
+- [CS50P : Introduction to Programming with Python](https://cs50.harvard.edu/python/) (Harvard, ~30 h)
+- [AI Fluency: Framework & Foundations](https://academy.claude.com/fr/courses/ai-fluency-framework-foundations) (Claude Academy, ~3 h)
+- [CS50P : Introduction to Programming with Python](https://cs50.harvard.edu/python/) (Harvard, ~30 h)
 - [roadmap.sh : AI Engineer](https://roadmap.sh/ai-engineer) (roadmap.sh, ~1 h) · bonus
 - [AI Atlas (3D)](https://aiatlas.codefirsttech.ai/#/) (codefirsttech, ~1 h) · bonus
 
@@ -41,7 +43,6 @@ Variables, types, conditions, fonctions. Écrire du Python sans copier-coller.
 
 Ressources :
 - [CS50P : Introduction to Programming with Python](https://cs50.harvard.edu/python/) (Harvard, ~30 h)
-- [roadmap.sh : Python](https://roadmap.sh/python) (roadmap.sh, ~1 h)
 - [CSSBattle](https://cssbattle.dev/) (cssbattle.dev) · bonus
 
 Mots : Bash, CLI, Variable d'environnement
@@ -69,8 +70,6 @@ Se déplacer au clavier, enchaîner des commandes, versionner proprement.
 
 Ressources :
 - [The Missing Semester of Your CS Education](https://missing.csail.mit.edu/) (MIT, ~12 h)
-- [roadmap.sh : Linux](https://roadmap.sh/linux) (roadmap.sh, ~1 h)
-- [roadmap.sh : Git et GitHub](https://roadmap.sh/git-github) (roadmap.sh, ~1 h)
 - [Makefile Tutorial](https://makefiletutorial.com/) (makefiletutorial.com, ~1.5 h)
 - [CSSBattle](https://cssbattle.dev/) (cssbattle.dev) · bonus
 
@@ -98,9 +97,10 @@ Exercice du jeudi : Ajouter pytest et une GitHub Action à la CLI de notes. Prem
 Utiliser Claude Code sans le subir : contexte, permissions, plan, relecture.
 
 Ressources :
-- [Claude Code 101](https://anthropic.skilljar.com/) (Anthropic Academy, ~1.5 h)
-- [Claude Code in Action](https://anthropic.skilljar.com/claude-code-in-action) (Anthropic Academy, ~2 h)
-- [Claude Code documentation](https://docs.claude.com/en/docs/claude-code/overview) (Claude Docs, ~2 h)
+- [Claude Code 101](https://academy.claude.com/fr/courses/claude-code-101) (Claude Academy, ~1.5 h)
+- [CS50P : Introduction to Programming with Python](https://cs50.harvard.edu/python/) (Harvard, ~30 h)
+- [Claude Code in Action](https://academy.claude.com/fr/courses/claude-code-in-action) (Claude Academy, ~2 h)
+- [CS50P : Introduction to Programming with Python](https://cs50.harvard.edu/python/) (Harvard, ~30 h)
 - [Learn Next.js](https://nextjs.org/learn) (Vercel, ~6 h) · bonus
 
 Mots : Harness, Agent, Espace de travail et contexte, System prompt
@@ -113,8 +113,10 @@ Exercice du jeudi : Faire ajouter une fonctionnalité à la CLI avec Claude Code
 Consolider : quiz du mois, premiers certificats, premier vrai bilan de temps.
 
 Ressources :
-- [AI Fluency: Framework & Foundations](https://anthropic.skilljar.com/ai-fluency-framework-foundations) (Anthropic Academy, ~3 h)
-- [AI Capabilities and Limitations](https://anthropic.skilljar.com/) (Anthropic Academy, ~1.5 h)
+- [AI Fluency: Framework & Foundations](https://academy.claude.com/fr/courses/ai-fluency-framework-foundations) (Claude Academy, ~3 h)
+- [CS50P : Introduction to Programming with Python](https://cs50.harvard.edu/python/) (Harvard, ~30 h)
+- [AI Capabilities and Limitations](https://academy.claude.com/fr/courses/ai-capabilities-and-limitations) (Claude Academy, ~1.5 h)
+- [CS50P : Introduction to Programming with Python](https://cs50.harvard.edu/python/) (Harvard, ~30 h)
 - [AI Atlas (3D)](https://aiatlas.codefirsttech.ai/#/) (codefirsttech, ~1 h) · bonus
 - [Learn Next.js](https://nextjs.org/learn) (Vercel, ~6 h) · bonus
 
@@ -204,7 +206,7 @@ Exercice du jeudi : Petit projet 3 : même 10 questions posées à un modèle lo
 Échantillonnage, température, fenêtre de contexte. Quiz du mois, rattrapage des trous.
 
 Ressources :
-- [AI Capabilities and Limitations](https://anthropic.skilljar.com/) (Anthropic Academy, ~1.5 h)
+- [AI Capabilities and Limitations](https://academy.claude.com/fr/courses/ai-capabilities-and-limitations) (Claude Academy, ~1.5 h)
 - [LLM Course](https://huggingface.co/learn/llm-course) (Hugging Face, ~12 h)
 - [AI Atlas (3D)](https://aiatlas.codefirsttech.ai/#/) (codefirsttech, ~1 h) · bonus
 
@@ -223,8 +225,8 @@ Appeler un modèle proprement, tool use, sorties structurées, RAG, embeddings, 
 Faire un premier appel propre, gérer les erreurs et les limites de débit.
 
 Ressources :
-- [Building with the Claude API](https://anthropic.skilljar.com/claude-with-the-anthropic-api) (Anthropic Academy, ~8 h)
-- [Prompt engineering overview](https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview) (Claude Docs, ~2 h)
+- [Building with the Claude API](https://academy.claude.com/fr/courses/building-with-the-claude-api) (Claude Academy, ~8 h)
+- [Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) (Claude Docs, ~2 h)
 - [CSSBattle](https://cssbattle.dev/) (cssbattle.dev) · bonus
 
 Mots : Streaming, Rate limiting, Retry, Exponential backoff
@@ -237,9 +239,8 @@ Exercice du jeudi : Écrire un client Python minimal : retries, backoff, timeout
 Écrire des prompts testables, mesurer avant d'améliorer.
 
 Ressources :
-- [Building with the Claude API](https://anthropic.skilljar.com/claude-with-the-anthropic-api) (Anthropic Academy, ~8 h)
+- [Building with the Claude API](https://academy.claude.com/fr/courses/building-with-the-claude-api) (Claude Academy, ~8 h)
 - [Anthropic courses (notebooks)](https://github.com/anthropics/courses) (GitHub, ~6 h)
-- [roadmap.sh : Prompt Engineering](https://roadmap.sh/prompt-engineering) (roadmap.sh, ~1 h)
 - [Courses courts (RAG, agents, évaluations)](https://www.deeplearning.ai/short-courses/) (DeepLearning.AI, ~8 h) · bonus
 
 Mots : Évaluation (eval), Benchmark, Sortie structurée
@@ -252,7 +253,7 @@ Exercice du jeudi : Monter un jeu de 20 cas d'évaluation et un script qui note 
 Laisser le modèle appeler des fonctions sans perdre le contrôle.
 
 Ressources :
-- [Building with the Claude API](https://anthropic.skilljar.com/claude-with-the-anthropic-api) (Anthropic Academy, ~8 h)
+- [Building with the Claude API](https://academy.claude.com/fr/courses/building-with-the-claude-api) (Claude Academy, ~8 h)
 - [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) (Anthropic, ~0.7 h)
 - [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/intro.html) (typescriptlang.org, ~4 h) · bonus
 
@@ -282,7 +283,6 @@ Tables, jointures, index, plans de requête.
 
 Ressources :
 - [SQLBolt](https://sqlbolt.com/) (sqlbolt.com, ~4 h)
-- [roadmap.sh : SQL](https://roadmap.sh/sql) (roadmap.sh, ~1 h)
 - [roadmap.sh : Backend](https://roadmap.sh/backend) (roadmap.sh, ~1 h) · bonus
 
 Mots : Base relationnelle, Index de base de données, Optimisation de requête, Requêtes N+1
@@ -327,7 +327,7 @@ Quiz du mois, préparer le premier examen reconnu.
 
 Ressources :
 - [Google Cloud Generative AI Leader (examen)](https://cloud.google.com/learn/certification/generative-ai-leader) (Google Cloud, ~8 h)
-- [Google Cloud Skills Boost](https://www.cloudskillsboost.google/) (Google Cloud)
+- [Google Skills](https://www.skills.google/) (Google Cloud)
 - [Google : apprentissage pour le travail](https://learning.google/work/) (Google) · bonus
 
 Mots : Cache, CDN, Cache en bordure, Invalidation de cache, IAM, OAuth, JWT
@@ -346,7 +346,6 @@ Workflow contre agent, quand l'autonomie est un risque.
 
 Ressources :
 - [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) (Anthropic, ~0.7 h)
-- [roadmap.sh : AI Agents](https://roadmap.sh/ai-agents) (roadmap.sh, ~1 h)
 - [AI Agents Course](https://huggingface.co/learn/agents-course) (Hugging Face, ~10 h)
 - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/) (OWASP, ~2 h) · bonus
 
@@ -360,7 +359,7 @@ Exercice du jeudi : Dessiner la boucle d'un agent sur papier, puis la coder en 6
 Outils, ressources, prompts. Écrire un serveur et un client.
 
 Ressources :
-- [Introduction to Model Context Protocol](https://anthropic.skilljar.com/introduction-to-model-context-protocol) (Anthropic Academy, ~1.5 h)
+- [Introduction to Model Context Protocol](https://academy.claude.com/fr/courses/introduction-to-model-context-protocol) (Claude Academy, ~1.5 h)
 - [Model Context Protocol (docs)](https://modelcontextprotocol.io) (modelcontextprotocol.io, ~2 h)
 - [CSSBattle](https://cssbattle.dev/) (cssbattle.dev) · bonus
 
@@ -374,7 +373,7 @@ Exercice du jeudi : Petit projet 5 : un serveur MCP qui expose tes notes Michi Q
 Transports, notifications, échantillonnage, déploiement.
 
 Ressources :
-- [Model Context Protocol: Advanced Topics](https://anthropic.skilljar.com/) (Anthropic Academy, ~1.5 h)
+- [Model Context Protocol: Advanced Topics](https://academy.claude.com/fr/courses/model-context-protocol-advanced-topics) (Claude Academy, ~1.5 h)
 - [Model Context Protocol (docs)](https://modelcontextprotocol.io) (modelcontextprotocol.io, ~2 h)
 - [Learn Next.js](https://nextjs.org/learn) (Vercel, ~6 h) · bonus
 
@@ -388,8 +387,8 @@ Exercice du jeudi : Ajouter à ton serveur MCP un outil qui modifie le kanban, a
 Un dossier .claude bien rangé vaut mieux que dix agents. CLAUDE.md, skills, permissions.
 
 Ressources :
-- [Introduction to Agent Skills](https://anthropic.skilljar.com/introduction-to-agent-skills) (Anthropic Academy, ~1 h)
-- [Claude Code documentation](https://docs.claude.com/en/docs/claude-code/overview) (Claude Docs, ~2 h)
+- [Introduction to Agent Skills](https://academy.claude.com/fr/courses/introduction-to-agent-skills) (Claude Academy, ~1 h)
+- [Claude Code documentation](https://code.claude.com/docs/en/overview) (Claude Docs, ~2 h)
 - [roadmap.sh : Prompt Engineering](https://roadmap.sh/prompt-engineering) (roadmap.sh, ~1 h) · bonus
 
 Mots : Skill, Ingénierie du contexte, Cron job, Feature flag
@@ -402,7 +401,7 @@ Exercice du jeudi : Refaire le .claude de Michi Quest : 3 skills utiles, 1 suppr
 Déléguer, isoler le contexte, éviter les coûts inutiles.
 
 Ressources :
-- [Introduction to Subagents](https://anthropic.skilljar.com/introduction-to-subagents) (Anthropic Academy, ~1 h)
+- [Introduction to Subagents](https://academy.claude.com/fr/courses/introduction-to-subagents) (Claude Academy, ~1 h)
 - [AI Agents Course](https://huggingface.co/learn/agents-course) (Hugging Face, ~10 h)
 - [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) (Anthropic, ~0.7 h) · bonus
 
@@ -416,8 +415,8 @@ Exercice du jeudi : Faire relire un diff par un sous-agent de revue, comparer av
 Mesurer ce qu'un agent consomme et réduire sans perdre en qualité.
 
 Ressources :
-- [Building with the Claude API](https://anthropic.skilljar.com/claude-with-the-anthropic-api) (Anthropic Academy, ~8 h)
-- [Claude Code documentation](https://docs.claude.com/en/docs/claude-code/overview) (Claude Docs, ~2 h)
+- [Building with the Claude API](https://academy.claude.com/fr/courses/building-with-the-claude-api) (Claude Academy, ~8 h)
+- [Claude Code documentation](https://code.claude.com/docs/en/overview) (Claude Docs, ~2 h)
 - [CSSBattle](https://cssbattle.dev/) (cssbattle.dev) · bonus
 
 Mots : Budget de tokens, Optimisation des coûts, Latence, Débit
@@ -430,7 +429,7 @@ Exercice du jeudi : Instrumenter un script : tokens par appel, coût par tâche,
 Claude, Grok, DeepSeek, Codex, Gemini : quoi pour quoi, comment trancher avec des tests.
 
 Ressources :
-- [Claude on Google Cloud](https://anthropic.skilljar.com/) (Anthropic Academy, ~3 h)
+- [Claude on Google Cloud](https://academy.claude.com/fr/courses/claude-with-google-cloud-s-vertex-ai) (Claude Academy, ~3 h)
 - [Courses courts (RAG, agents, évaluations)](https://www.deeplearning.ai/short-courses/) (DeepLearning.AI, ~8 h)
 - [roadmap.sh : AI Engineer](https://roadmap.sh/ai-engineer) (roadmap.sh, ~1 h) · bonus
 
@@ -444,9 +443,9 @@ Exercice du jeudi : Petit projet 6 : harnais qui lance les mêmes 15 tâches de 
 Injection de prompt, fuite de données, permissions. Quiz du mois.
 
 Ressources :
-- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/) (OWASP, ~2 h)
-- [AI Fluency for Builders](https://anthropic.skilljar.com/) (Anthropic Academy, ~2 h)
-- [FAQ certifications Claude](https://anthropic-partners.skilljar.com/page/faq-certifications) (Anthropic Partner Academy, ~0.3 h) · bonus
+- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/) (OWASP, ~2 h) · bonus
+- [AI Fluency for Builders](https://academy.claude.com/fr/courses/ai-fluency-for-builders) (Claude Academy, ~2 h)
+- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/) (OWASP, ~2 h) · bonus
 
 Mots : Injection de prompt, SSRF, XSS, Injection SQL, CSRF, CORS
 
@@ -464,12 +463,11 @@ Images, couches, réseau, volumes, Podman contre Docker.
 
 Ressources :
 - [Docker : Get started](https://docs.docker.com/get-started/) (Docker, ~3 h)
-- [roadmap.sh : Docker](https://roadmap.sh/docker) (roadmap.sh, ~1 h)
 - [CSSBattle](https://cssbattle.dev/) (cssbattle.dev) · bonus
 
 Mots : Docker, Conteneur, Cache de build, Dependency hell, Gestion des secrets
 
-Exercice du jeudi : Conteneuriser Kawaraban et Michi Quest avec un build multi-étapes.
+Exercice du jeudi : Conteneuriser Monomi Daily et Michi Quest avec un build multi-étapes.
 
 
 ### Semaine 32 · 2027-07-19 · Kubernetes
@@ -478,7 +476,6 @@ Pods, déploiements, services, sondes, mise à l'échelle.
 
 Ressources :
 - [Kubernetes Basics](https://kubernetes.io/docs/tutorials/kubernetes-basics/) (kubernetes.io, ~4 h)
-- [roadmap.sh : Kubernetes](https://roadmap.sh/kubernetes) (roadmap.sh, ~1 h)
 - [roadmap.sh : DevOps](https://roadmap.sh/devops) (roadmap.sh, ~1 h) · bonus
 
 Mots : Kubernetes, Health check, Sondes liveness et readiness, Service discovery, Autoscaling, Mise à l'échelle horizontale, Mise à l'échelle verticale
@@ -493,7 +490,6 @@ Pipelines, GitOps, déploiements progressifs, retour arrière.
 Ressources :
 - [Argo CD : Getting started](https://argo-cd.readthedocs.io/en/stable/getting_started/) (Argo, ~2 h)
 - [GitHub Actions : documentation](https://docs.github.com/en/actions) (GitHub, ~3 h)
-- [roadmap.sh : DevOps](https://roadmap.sh/devops) (roadmap.sh, ~1 h)
 - [Terraform : tutoriels](https://developer.hashicorp.com/terraform/tutorials) (HashiCorp, ~5 h) · bonus
 
 Mots : GitOps, Argo CD, Déploiement blue-green, Canary release, Rolling deployment
@@ -507,7 +503,6 @@ Terraform, Helm, gestion des secrets.
 
 Ressources :
 - [Terraform : tutoriels](https://developer.hashicorp.com/terraform/tutorials) (HashiCorp, ~5 h)
-- [roadmap.sh : DevOps](https://roadmap.sh/devops) (roadmap.sh, ~1 h)
 - [A Tour of Go](https://go.dev/tour/) (go.dev, ~5 h) · bonus
 
 Mots : Rollback, Infrastructure as Code, Terraform, Helm, Migration de base de données, Versionnage de schéma, Sauvegardes
@@ -521,7 +516,6 @@ Savoir pourquoi un système va mal sans le deviner.
 
 Ressources :
 - [Site Reliability Engineering (livre en ligne)](https://sre.google/sre-book/table-of-contents/) (Google, ~8 h)
-- [roadmap.sh : DevOps](https://roadmap.sh/devops) (roadmap.sh, ~1 h)
 - [CSSBattle](https://cssbattle.dev/) (cssbattle.dev) · bonus
 
 Mots : Monitoring, Logging, Distributed tracing, Métriques
@@ -549,12 +543,11 @@ Réplication, partitionnement, CAP, cohérence à terme.
 Ressources :
 - [Designing Data-Intensive Applications](https://dataintensive.net/) (Martin Kleppmann, ~25 h)
 - [System Design Primer](https://github.com/donnemartin/system-design-primer) (donnemartin, ~10 h)
-- [roadmap.sh : System Design](https://roadmap.sh/system-design) (roadmap.sh, ~1 h)
 - [roadmap.sh : Software Design and Architecture](https://roadmap.sh/software-design-architecture) (roadmap.sh, ~1 h) · bonus
 
 Mots : Réplication, Sharding, Partitionnement, Réplica en lecture, Élection de leader, Théorème CAP
 
-Exercice du jeudi : Dessiner l'architecture de Kawaraban pour 100 fois plus d'utilisateurs, lister les goulots.
+Exercice du jeudi : Dessiner l'architecture de Monomi Daily pour 100 fois plus d'utilisateurs, lister les goulots.
 
 
 ### Semaine 38 · 2027-08-30 · Systèmes distribués 2 et bilan phase 5
@@ -564,13 +557,12 @@ Files de messages, sagas, contre-pression. Quiz du mois.
 Ressources :
 - [Designing Data-Intensive Applications](https://dataintensive.net/) (Martin Kleppmann, ~25 h)
 - [System Design Primer](https://github.com/donnemartin/system-design-primer) (donnemartin, ~10 h)
-- [roadmap.sh : Software Design and Architecture](https://roadmap.sh/software-design-architecture) (roadmap.sh, ~1 h)
 - [A Tour of Go](https://go.dev/tour/) (go.dev, ~5 h) · bonus
 - [Google Cloud Associate Cloud Engineer (examen)](https://cloud.google.com/learn/certification/cloud-engineer) (Google Cloud, ~40 h) · bonus
 
 Mots : Cohérence à terme, Contre-pression, Pattern Saga, Transaction distribuée, Dead letter queue, Circuit breaker
 
-Exercice du jeudi : Ajouter une file de messages (ou équivalent) à la collecte de Kawaraban.
+Exercice du jeudi : Ajouter une file de messages (ou équivalent) à la collecte de Monomi Daily.
 
 
 ## Phase 6 : FDE et transformation d'équipe (semaines 39 à 44)
@@ -586,7 +578,7 @@ Ressources :
 - [7 étapes pour devenir Forward Deployed Engineer](https://www.kdnuggets.com/7-steps-to-become-a-forward-deployed-engineer-in-2026) (KDnuggets, ~0.5 h)
 - [Forward Deployed Engineer : rôle et compétences](https://www.datacamp.com/blog/what-is-forward-deployed-engineer) (DataCamp, ~0.5 h)
 - [FDE, le métier IA le plus chaud](https://thenewstack.io/forward-deployed-engineer-fde-openai-google/) (The New Stack, ~0.5 h)
-- [AI Fluency for Builders](https://anthropic.skilljar.com/) (Anthropic Academy, ~2 h) · bonus
+- [AI Fluency for Builders](https://academy.claude.com/fr/courses/ai-fluency-for-builders) (Claude Academy, ~2 h) · bonus
 
 Mots : FDE, Pilote, Verrou optimiste, Verrou pessimiste, Verrou distribué, Interblocage
 
@@ -598,8 +590,8 @@ Exercice du jeudi : Écrire ta fiche de poste cible et lister tes 5 plus gros é
 Entretiens, cartographie des tâches, repérer ce qui vaut vraiment la peine d'être automatisé.
 
 Ressources :
-- [Rapport MIT NANDA sur les pilotes IA en entreprise](https://www.scaler.com/topics/forward-deployed-engineer-skills/) (MIT, ~0.5 h)
-- [AI Fluency: Framework & Foundations](https://anthropic.skilljar.com/ai-fluency-framework-foundations) (Anthropic Academy, ~3 h)
+- [Pilotes IA en entreprise : résumé du rapport MIT NANDA](https://www.scaler.com/topics/forward-deployed-engineer-skills/) (Scaler, ~0.5 h)
+- [AI Fluency: Framework & Foundations](https://academy.claude.com/fr/courses/ai-fluency-framework-foundations) (Claude Academy, ~3 h)
 - [7 étapes pour devenir Forward Deployed Engineer](https://www.kdnuggets.com/7-steps-to-become-a-forward-deployed-engineer-in-2026) (KDnuggets, ~0.5 h) · bonus
 
 Mots : Cartographie de processus, Fuite mémoire, Garbage collection
@@ -612,7 +604,7 @@ Exercice du jeudi : Mener 2 entretiens de 20 minutes avec des collègues, noter 
 Mesure de référence, critères de réussite, gain de temps, coût de l'erreur.
 
 Ressources :
-- [Rapport MIT NANDA sur les pilotes IA en entreprise](https://www.scaler.com/topics/forward-deployed-engineer-skills/) (MIT, ~0.5 h)
+- [Pilotes IA en entreprise : résumé du rapport MIT NANDA](https://www.scaler.com/topics/forward-deployed-engineer-skills/) (Scaler, ~0.5 h)
 - [Anthropic courses (notebooks)](https://github.com/anthropics/courses) (GitHub, ~6 h)
 - [Courses courts (RAG, agents, évaluations)](https://www.deeplearning.ai/short-courses/) (DeepLearning.AI, ~8 h) · bonus
 
@@ -627,7 +619,7 @@ Choisir un cas, livrer petit, observer, corriger.
 
 Ressources :
 - [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) (Anthropic, ~0.7 h)
-- [AI Fluency for Builders](https://anthropic.skilljar.com/) (Anthropic Academy, ~2 h)
+- [AI Fluency for Builders](https://academy.claude.com/fr/courses/ai-fluency-for-builders) (Claude Academy, ~2 h)
 - [roadmap.sh : Software Design and Architecture](https://roadmap.sh/software-design-architecture) (roadmap.sh, ~1 h) · bonus
 
 Mots : TLS, Chiffrement au repos, Chiffrement en transit
@@ -640,8 +632,8 @@ Exercice du jeudi : Livrer un pilote minimal pour une tâche choisie, avec éval
 Faire adopter : ateliers, supports, résistances, indicateurs d'usage.
 
 Ressources :
-- [AI Fluency: Framework & Foundations](https://anthropic.skilljar.com/ai-fluency-framework-foundations) (Anthropic Academy, ~3 h)
-- [AI Capabilities and Limitations](https://anthropic.skilljar.com/) (Anthropic Academy, ~1.5 h)
+- [AI Fluency: Framework & Foundations](https://academy.claude.com/fr/courses/ai-fluency-framework-foundations) (Claude Academy, ~3 h)
+- [AI Capabilities and Limitations](https://academy.claude.com/fr/courses/ai-capabilities-and-limitations) (Claude Academy, ~1.5 h)
 - [Forward Deployed Engineer : rôle et compétences](https://www.datacamp.com/blog/what-is-forward-deployed-engineer) (DataCamp, ~0.5 h) · bonus
 
 Mots : Conduite du changement, Adoption, WAF, Protection DDoS
@@ -655,7 +647,6 @@ Données, droits, traçabilité, budget. Quiz du mois.
 
 Ressources :
 - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/) (OWASP, ~2 h)
-- [FAQ certifications Claude](https://anthropic-partners.skilljar.com/page/faq-certifications) (Anthropic Partner Academy, ~0.3 h)
 - [roadmap.sh : Software Design and Architecture](https://roadmap.sh/software-design-architecture) (roadmap.sh, ~1 h) · bonus
 
 Mots : Gouvernance IA, Failover, Déploiement multi-régions, Reprise après sinistre
@@ -673,7 +664,7 @@ Finir le projet phare, passer les certifications, CV, LinkedIn, entretiens blanc
 Tests, documentation, démo vidéo, README soigné.
 
 Ressources :
-- [roadmap.sh : Software Design and Architecture](https://roadmap.sh/software-design-architecture) (roadmap.sh, ~1 h)
+- [GitHub Actions : documentation](https://docs.github.com/en/actions) (GitHub, ~3 h)
 - [Google Cloud Professional Machine Learning Engineer](https://cloud.google.com/learn/certification/machine-learning-engineer) (Google Cloud, ~80 h) · bonus
 
 Mots : Chaos engineering, Partition réseau, Décalage d'horloge
@@ -686,9 +677,9 @@ Exercice du jeudi : Tout couper sauf ce qui rend la démo solide.
 Examens, rattrapage des notions faibles d'après les statistiques Michi Quest.
 
 Ressources :
-- [Claude Certification Program (CCDV-F, CCAR-F, CCAR-P)](https://anthropic-partners.skilljar.com/page/partner-certifications) (Anthropic Partner Academy)
 - [Google Cloud Associate Cloud Engineer (examen)](https://cloud.google.com/learn/certification/cloud-engineer) (Google Cloud, ~40 h)
 - [Google Cloud Generative AI Leader (examen)](https://cloud.google.com/learn/certification/generative-ai-leader) (Google Cloud, ~8 h)
+- [Google Skills](https://www.skills.google/) (Google Cloud)
 - [IBM SkillsBuild](https://skillsbuild.org/) (IBM) · bonus
 
 Exercice du jeudi : Passer l'examen cible, noter les domaines manqués.
@@ -701,7 +692,7 @@ Raconter le parcours, préparer des questions techniques et de cas FDE.
 Ressources :
 - [7 étapes pour devenir Forward Deployed Engineer](https://www.kdnuggets.com/7-steps-to-become-a-forward-deployed-engineer-in-2026) (KDnuggets, ~0.5 h)
 - [FDE, le métier IA le plus chaud](https://thenewstack.io/forward-deployed-engineer-fde-openai-google/) (The New Stack, ~0.5 h)
-- [AI Fluency for Builders](https://anthropic.skilljar.com/) (Anthropic Academy, ~2 h) · bonus
+- [AI Fluency for Builders](https://academy.claude.com/fr/courses/ai-fluency-for-builders) (Claude Academy, ~2 h) · bonus
 
 Exercice du jeudi : Deux entretiens blancs, un en français, un en anglais.
 
@@ -709,7 +700,7 @@ Exercice du jeudi : Deux entretiens blancs, un en français, un en anglais.
 ## Projets
 
 - **Michi Quest (cette plateforme)** (plateforme, S1 à S44) : Ton cockpit d'apprentissage. Tu le fais évoluer par sprints : Supabase, serveur MCP, nouveaux quiz. Fini quand : Sync Supabase, quiz alimentés chaque semaine, serveur MCP branché.
-- **Kawaraban (veille)** (plateforme, S1 à S44) : Agrégateur de veille tech, digest du matin, podcast navigateur. Fini quand : Collecte horaire stable, digest quotidien, au moins 20 sources saines.
+- **Monomi Daily (veille)** (plateforme, S1 à S44) : Agrégateur de veille tech, digest du matin, podcast navigateur. Fini quand : Collecte horaire stable, digest quotidien, au moins 20 sources saines.
 - **CLI de notes en Python** (petit, S4 à S6) : Ajouter, lister, chercher des notes. Premier vrai code Python, avec tests et CI. Fini quand : Tests verts en CI, README avec capture.
 - **Explorateur de tokens** (petit, S10 à S11) : Colle un texte, vois les tokens, le nombre et le coût estimé. Fini quand : Déployé, 3 langues comparées dans le README.
 - **Local contre API** (petit, S13 à S14) : 10 questions, un modèle local, un modèle API : vitesse, coût, qualité. Fini quand : Tableau de résultats et une conclusion honnête.
@@ -717,19 +708,14 @@ Exercice du jeudi : Deux entretiens blancs, un en français, un en anglais.
 - **Serveur MCP pour Michi Quest** (petit, S24 à S25) : Parler à Claude pour déplacer une carte du kanban ou lire ta progression. Fini quand : Utilisable depuis Claude Code, avec confirmation sur les écritures.
 - **Evalbox : comparer des modèles** (petit, S29 à S30) : Mêmes tâches de code sur plusieurs modèles, notes automatiques, rapport public. Fini quand : Rapport publié avec méthode et limites.
 - **Pipeline CI/CD avec Argo CD** (petit, S31 à S34) : De git push à un déploiement GitOps sur un cluster kind. Fini quand : Schéma d'architecture et démo en 3 minutes.
-- **Observabilité et files** (petit, S35 à S38) : Journaux, métriques, traces et file de messages sur Kawaraban. Fini quand : Tableau de bord, un post-mortem écrit.
+- **Observabilité et files** (petit, S35 à S38) : Journaux, métriques, traces et file de messages sur Monomi Daily. Fini quand : Tableau de bord, un post-mortem écrit.
 - **Kaizen Kit (projet phare 1)** (phare, S39 à S47) : Boîte à outils de FDE : interviewer une équipe, cartographier ses tâches, scorer le potentiel d'automatisation, lancer un pilote évalué. Fini quand : Utilisé sur un vrai cas (non confidentiel), démo vidéo, playbook publié.
-- **Projet phare 2 (à choisir en semaine 20)** (phare, S45 à S47) : Candidat : Evalbox poussé en produit (rapports publics, comparatif régulier de modèles). Ou une idée venue de l'alternance. Fini quand : Défini ensemble en semaine 20.
 
 
 ## Certifications
 
-- **Claude Certified Developer, Foundations (CCDV-F)** (Anthropic, 125 $), cible 2027-09-15. Très ciblé IA appliquée. Demandé par les intégrateurs partenaires. Attention : Réservé aux employés d'organisations du Claude Partner Network, email pro obligatoire, anglais seulement. À vérifier cette semaine auprès de ton équipe.
-- **Claude Certified Architect, Foundations (CCAR-F)** (Anthropic, 125 $), cible 2027-10-15. Le plus proche du métier de FDE. Valable 12 mois, renouvelable gratuitement. Attention : Même condition d'accès que ci-dessus.
 - **Google Cloud Generative AI Leader** (Google Cloud, environ 99 $), cible 2027-05-28. Reconnu, accessible à tous, bon premier examen proctoré.
-- **Google Cloud Associate Cloud Engineer** (Google Cloud, environ 125 $), cible 2027-09-03. Valeur sûre pour l'infra, lisible en France et en Suisse, accessible sans partenaire.
-- **Google Cloud Professional ML Engineer** (Google Cloud, environ 200 $), cible 2028-03-01. Très reconnu côté ML engineering. Objectif après le parcours, pas avant.
-- **Certificats Anthropic Academy (9 cours)** (Anthropic, Gratuit), cible 2027-07-31. Preuves de complétion, pas des examens. À afficher sur LinkedIn, sans en faire des diplômes.
+- **Google Cloud Associate Cloud Engineer** (Google Cloud, environ 125 $), cible 2027-10-15. Valeur sûre pour l'infra, lisible en France et en Suisse, accessible sans partenaire.
+- **Certificats Claude Academy (9 cours)** (Anthropic, Gratuit), cible 2027-07-31. Preuves de complétion, pas des examens. À afficher sur LinkedIn, sans en faire des diplômes.
 - **CS50P (Harvard)** (Harvard, Gratuit (certificat vérifié payant)), cible 2027-02-14. Preuve d'une base Python solide.
 - **Hugging Face Agents Course** (Hugging Face, Gratuit), cible 2027-06-30. Montre une compréhension des agents hors écosystème Anthropic.
-- **Badges IBM SkillsBuild (IA)** (IBM, Gratuit), cible 2027-08-31. Complément CV peu coûteux, à prendre en dernier.
