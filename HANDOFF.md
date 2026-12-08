@@ -6,8 +6,8 @@
 Plateforme de suivi du parcours IA (14 déc. 2026 au 31 oct. 2027). Thème Japon sombre, priorité à l'UX.
 
 ## État
-Branche `main`, poussée sur GitHub après chaque lot (accord donné). Dépôt : `the-apprentice-lab/michi_quest`. CI verte le 8 décembre.
-**Déploiement Vercel non confirmé** : GitHub n'a aucun déploiement enregistré.
+Branche `main`. Dépôt : `the-apprentice-lab/michi_quest` (public, recréé au format SHA-1). Pousser après chaque lot (accord donné).
+L'ancien dépôt `michi_quest_de` (SHA-256) est à supprimer par elle. Vercel ne pouvait pas le cloner.
 
 ## Fait (lint, build, captures ordinateur et mobile)
 - Accueil : date qui change seule, calendrier cliquable avec mois, légende, examens et échéances, avance sur les jours suivants.
@@ -22,7 +22,7 @@ Branche `main`, poussée sur GitHub après chaque lot (accord donné). Dépôt :
 - Clics sur « Commencer », dossier projet et édition de cartes.
 
 ## À faire ensuite
-1. Confirmer avec elle que Vercel déploie, puis recueillir son retour d'usage.
+1. Vérifier que Vercel est reconnecté et déploie, puis recueillir son retour d'usage.
 2. Vidéos choisies à la main par notion (aujourd'hui : recherche YouTube).
 3. Python après la semaine 8 : seulement via les exercices et projets, à confirmer avec elle.
 4. Modifier la plateforme en parlant à Claude sans ordinateur : serveur MCP prévu semaine 24.
@@ -38,7 +38,7 @@ Branche `main`, poussée sur GitHub après chaque lot (accord donné). Dépôt :
 - Prix des examens Google à revérifier avant inscription.
 
 ## Pièges
-- Le dépôt est au format Git SHA-256 : `actions/checkout` v6.0.3 minimum. D'autres services peuvent ne pas le gérer (à vérifier pour Vercel).
+- Ne pas créer de dépôt au format Git SHA-256 : le clonage échouait sur Vercel.
 - Identifiants de tâches `date#position` : ne pas réordonner `weekTasks` après le 14 décembre.
 - Nouvelles cartes de `src/data/backlog.ts` : augmenter `SEED_V` dans `store.ts`.
 - La migration et les écritures automatiques ne doivent pas changer `updatedAt`.
