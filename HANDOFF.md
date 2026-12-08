@@ -20,6 +20,7 @@ L'ancien dépôt `michi_quest_de` et le dossier `../michi_quest-git-sha256-sauve
 
 - Pauses : alternance mercredi/vendredi par défaut plus dimanche, modifiable dans Compte à partir de la semaine suivante ; le programme passe au samedi.
 - Compte : récompenses, rythme, pétales, export et import (retirés de Stats). Sites : sections Python et vidéos (liens testés).
+- Application installable : logo (route vers un soleil néon) et manifeste. Icônes vérifiées en ligne, **installation non testée**. Les PNG sont dans `public/icons`, la source du logo est `src/app/icon.svg`.
 
 ## Non vérifié
 - Connexion Supabase réelle et synchro entre deux appareils.
