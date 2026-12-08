@@ -51,7 +51,7 @@ function View() {
     setPicked(null);
   };
   const reopen = () => {
-    mine.filter((c) => c.col !== "backlog" && c.col !== "done" && c.sprint > sprint).forEach((c) => patchCard(c.id, { sprint }));
+    mine.filter((c) => c.col !== "backlog" && c.col !== "done" && c.sprint > sprint && c.sprint <= current).forEach((c) => patchCard(c.id, { sprint }));
     setSprint(pid, sprint);
     setPicked(null);
   };

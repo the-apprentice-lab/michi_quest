@@ -104,7 +104,7 @@ export const RESOURCES: Resource[] = [
   R("ai-adoption", "Pilotes IA en entreprise : résumé du rapport MIT NANDA", "Scaler", "https://www.scaler.com/topics/forward-deployed-engineer-skills/", "article", 0.5, { note: "Résumé cité dans l'article Scaler : 95 % des pilotes échouent, la cause est l'écart d'apprentissage." }),
 
   R("ifttd", "IFTTD : If This Then Dev", "IFTTD", "https://www.ifttd.io/", "podcast", 1, { note: "En français, métier et architecture." }),
-  R("latent-space", "Latent Space", "Latent Space", "https://www.latent.space/podcast", "podcast", 1, { note: "En anglais, ingénierie IA." }),
+  R("latent-space", "Latent Space", "Latent Space", "https://latent.space/podcasts/", "podcast", 1, { note: "En anglais, ingénierie IA." }),
   R("practical-ai", "Practical AI", "Practical AI", "https://practicalai.show/", "podcast", 1, { note: "En anglais, IA appliquée." }),
   R("talk-python", "Talk Python To Me", "Talk Python", "https://talkpython.fm/", "podcast", 1, { note: "En anglais, Python." }),
 ];
