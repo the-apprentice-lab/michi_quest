@@ -9,6 +9,7 @@ create table if not exists public.app_state (
 );
 
 alter table public.app_state enable row level security;
+grant select, insert, update on public.app_state to authenticated;
 
 create policy "lecture de son propre état" on public.app_state
   for select using (auth.uid() = user_id);
